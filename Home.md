@@ -7,7 +7,7 @@ i previously had a **media** directory within my marlin fork that i used to cont
 
 unfortunately github wikis don't render content the same way github code repos do. 🤷‍♂️ (ewwwh that felt so good to insert emoji) 🎉
 
-[lnk1]: <https://github.com/ipatch/Marlin/wiki/README.md>
+[lnk1]: <https://github.com/ipatch/Marlin/wiki/README>
 
 ## todos
 
