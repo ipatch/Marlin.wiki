@@ -1,5 +1,7 @@
 ## Working with prusa slicer
 
+> note this is the **README** file that was/is in the **media/** dir of my fork of marlin
+
 To calculate the extrusion multiplyer for a particular filament
 
 **EM** _Extrusion Multiplyer_ = 0.45 _expected layer width_ / actual layer width
