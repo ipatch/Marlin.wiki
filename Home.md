@@ -1,4 +1,4 @@
-- a collection of notes related to 3d printing, hardware & software
+## a collection of notes related to 3d printing, hardware & software
 
 - fun fact it looks github wikis only render pages/documents from the _master_ branch.
   > ie. if a github wiki only contains a _main_ branch the documents in the branch will not be rendered when viewing the wiki with a web browser **boo**
