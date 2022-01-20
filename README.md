@@ -41,9 +41,9 @@ The settings provided in the below image solved my [reconnection](https://youtu.
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ipatch/Marlin/ibuild-marlin2-bugfix/media/octoprint-recolla.png" alt="octoprint-reconnection-settings">
+<img src="https://raw.githubusercontent.com/wiki/ipatch/Marlin/media/octoprint-recolla.png" alt="octoprint-reconnection-settings">
 
-<img src="https://raw.githubusercontent.com/ipatch/Marlin/ibuild-marlin2-bugfix/media/btt-tft35v3.png" alt="octoprint-connection-issues">
+<img src="https://raw.githubusercontent.com/wiki/ipatch/Marlin/media/btt-tft35v3.png" alt="octoprint-connection-issues">
 
 </div>
 
@@ -59,6 +59,6 @@ However, when i connect the _GND_ and _pin 1.29_ of the _x min_ to my multimeter
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ipatch/Marlin/ibuild-marlin2-bugfix/media/skr-v13-endstop-voltages.png" />
+<img src="https://raw.githubusercontent.com/wiki/ipatch/Marlin/media/skr-v13-endstop-voltages.png" />
 
 </div>
