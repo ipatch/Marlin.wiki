@@ -38,6 +38,9 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] #marlin scroll bottom status line on my 12864 display
+- [ ] do some searching for filament dry boxes
+- [ ] update **crearibo** SVG graphic for facebook group (it's the least i could probably do, for such an awesome group).
 - [ ] what are the physical limitations of my **4240/42-40** y axis stepper motor?
   - ...run through some gcode tests to find when the motor will start skipping steps.
 - [x] move my personal documents from the main marlin repo into this github wiki repo.
