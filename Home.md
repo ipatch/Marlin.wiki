@@ -1,5 +1,7 @@
 ## a collection of notes related to 3d printing, hardware & software
 
+> ⚠️ this document is a datadump of my notes regarding 3d printers and friends 🤖🐈🥃, not sure if i'm going to keep this document in this **wiki** sub git repo of my marlin fork or it will find another home 🌈🥔(whatever)
+
 - _fun fact_ it seems github wikis only render pages/documents from the _master_ branch.
   > ie. if a github wiki only contains a _main_ branch the documents in the branch are not rendered when viewing the wiki with a web browser, **boo** 👻
 
@@ -9,10 +11,35 @@ unfortunately github wikis don't render content the same way github code repos d
 
 [lnk1]: <https://github.com/ipatch/Marlin/wiki/README>
 
+## building a custom _closed loop **gates** GT2 timing belt_
+
+<a name="build-closed-loop-gt2-belt"></a>
+
+for my particular use case i measured ~ 80cm length of 2GT belt (yeah i'm cheap). and after joining the two open ends to make a closed loop belt to keep my two distinct z stepper motors in sync (it was too short 🤬).
+
+went back to the drawing board and with my current cr10sprusa build the outer edge of the left and right lead rods with the two gt2 16 tooth pully's attached to the lead rods measure ~ 39.5cm / ~ 395mm.
+
+the little z sync bracket TODO: [INSERT THINGIVERSE LINK] that i printed a while back appears to have a travel/adjustment/tension range of 4.6cm / 46mm.
+
+using the little [INSERT THINGIVERSE LINK] gt2 belt joiner template to join an opened GT2 belt i lost ~ 1.1cm or 11mm from the overal lenght of the belt.
+
+with my current setup i should be able to have a **max belt** size of 84.2cm. with **minimum** size of 39.5, as to why my belt that i made (today jan 20, 2022) of ~780mm was too short 🤬
+
+## useful links
+
+<a name="useful-links"></a>
+
+- https://teachingtechyt.github.io/calibration.html **a great guide for setting up a new printer**
+- https://www.youtube.com/watch?v=BkqkGk_-dgo **great explanation of comparing 0.9º to 1.8º stepper motors**
+
 ## todos
 
 <a name="todos"></a>
 
+> reverse order thingy, newer **todo** items are added to the top of this list
+
+- [ ] what are the physical limitations of my **4240/42-40** y axis stepper motor?
+  - ...run through some gcode tests to find when the motor will start skipping steps.
 - [x] move my personal documents from the main marlin repo into this github wiki repo.
   > **why?** i think it will be easeir to access & maintain notes as it won't clutter the main marlin repo 🤞 
 
