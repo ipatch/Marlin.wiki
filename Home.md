@@ -25,6 +25,8 @@ using the little [INSERT THINGIVERSE LINK] gt2 belt joiner template to join an o
 
 with my current setup i should be able to have a **max belt** size of 84.2cm. with **minimum** size of 39.5, as to why my belt that i made (today jan 20, 2022) of ~780mm was too short 🤬
 
+> ⚠️ after cutting the belt to connect the two open ends to make a closed loop GT2 belt, keep in mind the angle cuts using the 3d printed template remove ~ 11mm to 14mm from the overall length of the belt.
+
 ## useful links
 
 <a name="useful-links"></a>
@@ -38,6 +40,8 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
+  > ordered a box of m5 x 8mm button head screws for 2020 Al extrusion corner brackets.
 - [ ] #marlin scroll bottom status line on my 12864 display
 - [ ] do some searching for filament dry boxes
 - [ ] update **crearibo** SVG graphic for facebook group (it's the least i could probably do, for such an awesome group).
