@@ -27,6 +27,27 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 > ⚠️ after cutting the belt to connect the two open ends to make a closed loop GT2 belt, keep in mind the angle cuts using the 3d printed template remove ~ 11mm to 14mm from the overall length of the belt.
 
+## tuning printer
+
+<a name="tuning-printer"></a>
+
+### tuning / retraction
+
+using the teaching tech retraction tower test it appears a 0.4mm distance with a speed of 50mm is giving me the smallest blobs on the retraction tower.
+
+### calculating flowrate/flow rate
+
+a good guide for calculating flowrate / acceleration for extruder motor, https://teachingtechyt.github.io/calibration.html#accel
+
+after running through several example gcode commands i settled with the below flowrate
+
+```
+g1 e50 f500
+```
+
+noticed an audible clicking sound when using settings about `f500`. i'm using a stock prusa extruder assembly with a mosquito hotend
+
+
 ## useful links
 
 <a name="useful-links"></a>
