@@ -31,6 +31,7 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 <a name="useful-links"></a>
 
+- https://www.youtube.com/watch?v=KmacCkV7jG8 **upgrading prusa style extruder assembly with a mosquito hotend**
 - https://teachingtechyt.github.io/calibration.html **a great guide for setting up a new printer**
 - https://www.youtube.com/watch?v=BkqkGk_-dgo **great explanation of comparing 0.9º to 1.8º stepper motors**
 
@@ -40,6 +41,8 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] first thing to print, support structures (feet) thingy that holds squish balls.
+- [ ] setup some post gcode after a print finishes
 - [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
   > ordered a box of m5 x 8mm button head screws for 2020 Al extrusion corner brackets.
 - [ ] #marlin scroll bottom status line on my 12864 display
