@@ -27,11 +27,22 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 > ⚠️ after cutting the belt to connect the two open ends to make a closed loop GT2 belt, keep in mind the angle cuts using the 3d printed template remove ~ 11mm to 14mm from the overall length of the belt.
 
+## building / working with 2020 Aluminum extrusions
+
+<a name="building-working-with-2020-al-extrusions"></a>
+
+- i purchased some angled brackets TODO: [insert picture] TODO: [insert amz link] to make cr10sprusa more structural sturdy.
+  > the dimensonal accuracy of these corner / triangle brackers ~= 0.25mm of variation
+  > the brackets are cast Aluminum with little notches to securely fit within the Aluminum extrusion.
+  > using M5 x 8mm button head bolts seem to work the best, as the cap head bolts do not provide much if any clearance for mounting.
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
 
 ### tuning / retraction
+
+<a name="tuning-retraction"></a>
 
 using the teaching tech retraction tower test it appears a 0.4mm distance with a speed of 50mm is giving me the smallest blobs on the retraction tower.
 
