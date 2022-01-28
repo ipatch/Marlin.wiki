@@ -1,5 +1,7 @@
 ## a collection of notes related to 3d printing, hardware & software
 
+<a name="beginning"></a>
+
 > ⚠️ this document is a datadump of my notes regarding 3d printers and friends 🤖🐈🥃, not sure if i'm going to keep this document in this **wiki** sub git repo of my marlin fork or it will find another home 🌈🥔(whatever)
 
 - _fun fact_ it seems github wikis only render pages/documents from the _master_ branch.
@@ -46,7 +48,9 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 using the teaching tech retraction tower test it appears a 0.4mm distance with a speed of 50mm is giving me the smallest blobs on the retraction tower.
 
-### calculating flowrate/flow rate
+### tuning / calculating flowrate/flow rate
+
+<a name="tuning-feedrate"></a>
 
 a good guide for calculating flowrate / acceleration for extruder motor, https://teachingtechyt.github.io/calibration.html#accel
 
@@ -58,7 +62,17 @@ g1 e50 f500
 
 noticed an audible clicking sound when using settings about `f500`. i'm using a stock prusa extruder assembly with a mosquito hotend
 
+> NOTE: specific to my hardware
+
+- i have mosquito hotend and according to the mosquito website, it supports a maximum reliable flow rate/feed rate of **20-25 mm^3/sec**
+
+https://support.sliceengineering.com/portal/en/kb/articles/what-are-the-max-flow-rates-for-the-mosquito-mosquito-magnum
+
+so a **reliable feedrate** as mentioned when calculating accleration using the _teaching tech_ site, a **reliable feedrate** of **500** is the equivalent of 20.04 mm^3 per second
+
 ### tuning / teaching tech / acceleration
+
+<a name="tuning-acceleration"></a>
 
 This section relates to tuning the acceleration settings for my cr10sprusa 3d printer using the below guide.
 
@@ -83,6 +97,7 @@ ended up importing the STL into super slicer and addding custom gcode commands a
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] skr v1.3 brd, use the second hotend block/port to possibly control 🤔 my part cooling fan, by maybe varying the voltage if at all possible.
 - [ ] first thing to print, support structures (feet) thingy that holds squish balls.
 - [ ] setup some post gcode after a print finishes
 - [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
