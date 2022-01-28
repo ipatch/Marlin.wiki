@@ -58,6 +58,16 @@ g1 e50 f500
 
 noticed an audible clicking sound when using settings about `f500`. i'm using a stock prusa extruder assembly with a mosquito hotend
 
+### tuning / teaching tech / acceleration
+
+This section relates to tuning the acceleration settings for my cr10sprusa 3d printer using the below guide.
+
+https://teachingtechyt.github.io/calibration.html#accel
+
+- the part cooling fan was ruining the print. ie. when the part cooling fan turned on the layers were no longer adhering to each other.
+- also the generated gcode had some weird movements along the y axis where it was causing the print to fail.
+
+ended up importing the STL into super slicer and addding custom gcode commands at specific layer heights to adjust the acceleration settings. still not entirely satisfied with the gcode movements, as visualizing the print, i don't understand why the printer would make certain moves traveling across the print (they seem to make sense. as the print is only two walls.
 
 ## useful links
 
