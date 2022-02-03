@@ -2,14 +2,18 @@
 
 <a name="beginning"></a>
 
-> ⚠️ this document is a datadump of my notes regarding 3d printers and friends 🤖🐈🥃, not sure if i'm going to keep this document in this **wiki** sub git repo of my marlin fork or it will find another home 🌈🥔(whatever)
+### notes / github wikis
+
+<a name="github-wikis"></a>
+
+> ⚠️ this document is a datadump of my notes regarding 3d printers and friends 🤖🐈🥃, not sure if i'm going to keep this document in this **wiki** sub git repo of my marlin fork or if it will find another home 🌈🥔(whatever)
 
 - _fun fact_ it seems github wikis only render pages/documents from the _master_ branch.
   > ie. if a github wiki only contains a _main_ branch the documents in the branch are not rendered when viewing the wiki with a web browser, **boo** 👻
 
-i previously had a **media** directory within my marlin fork that i used to contain some pictures and a _readme_ that could be accessed/read via the github web based UI. [**README**][lnk1]
+i previously had a **media** directory within my marlin fork that i used to contain some pictures and a _readme_ that could be read via the github web UI. [**README**][lnk1]
 
-unfortunately github wikis don't render content the same way github code repos do. 🤷‍♂️ (ewwwh that felt so good to insert emoji) 🎉
+unfortunately github wikis don't render content the same way github code repos do. 🤷‍♂️ 
 
 [lnk1]: <https://github.com/ipatch/Marlin/wiki/README>
 
@@ -98,6 +102,19 @@ ended up importing the STL into super slicer and addding custom gcode commands a
 ### tuning / teaching tech / linear advance
 
 - 📝 note the first two times i experimented with linear advance when the printer sped up, it seemed the extruder could not keep up and the filament was **not** coming out of the nozzle.
+
+### tuning / marlin / calculating esteps
+
+- a great yt video explains how to calculate esteps for the marlin firmware
+
+https://www.youtube.com/watch?v=Gz8lieo0Nx8
+
+#### formula for calculating esteps
+
+```
+new esteps value = current esteps value / (actual extruded length / target extruded length)
+```
+
 
 ## useful links
 
