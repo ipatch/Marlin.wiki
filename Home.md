@@ -38,6 +38,18 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
   > the brackets are cast Aluminum with little notches to securely fit within the Aluminum extrusion.
   > using M5 x 8mm button head bolts seem to work the best, as the cap head bolts do not provide much if any clearance for mounting.
 
+## building / upgrading / upgrading inductive probe
+
+the existing inductive probe that i purchased from amz [TODO insert link] had the below wiring scheme
+
+- 🔵 blue wire - gnd VDC-
+- 🟤 brwn wire - 5   VDC+
+- ⚫️ blk  wire - signal
+
+the new inductive probe, the one i purchased from caribou3d.com [TODO insert link] is a 4 wire inductive probe
+
+> the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the tip of the nozzle/bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
@@ -83,6 +95,10 @@ https://teachingtechyt.github.io/calibration.html#accel
 
 ended up importing the STL into super slicer and addding custom gcode commands at specific layer heights to adjust the acceleration settings. still not entirely satisfied with the gcode movements, as visualizing the print, i don't understand why the printer would make certain moves traveling across the print (they seem to make sense. as the print is only two walls.
 
+### tuning / teaching tech / linear advance
+
+- 📝 note the first two times i experimented with linear advance when the printer sped up, it seemed the extruder could not keep up and the filament was **not** coming out of the nozzle.
+
 ## useful links
 
 <a name="useful-links"></a>
@@ -97,8 +113,12 @@ ended up importing the STL into super slicer and addding custom gcode commands a
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
-- [ ] skr v1.3 brd, use the second hotend block/port to possibly control 🤔 my part cooling fan, by maybe varying the voltage if at all possible.
+- [x] skr v1.3 brd, use the second hotend block/port to possibly control 🤔 my part cooling fan, by maybe varying the voltage if at all possible.
+    > my part cooling fan is a 12V two wire fan (non PWM).
+    - apparently doing a _double take_ on my skr v1.3 board there appears to be a mosfet for the part cooling pan port ie. pin `2.3`
 - [ ] first thing to print, support structures (feet) thingy that holds squish balls.
+    > the squish balls i purchased amz are ~ 40mm in diameter
+    > https://www.thingiverse.com/thing:2772861
 - [ ] setup some post gcode after a print finishes
 - [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
   > ordered a box of m5 x 8mm button head screws for 2020 Al extrusion corner brackets.
