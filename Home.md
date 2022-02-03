@@ -115,6 +115,17 @@ https://www.youtube.com/watch?v=Gz8lieo0Nx8
 new esteps value = current esteps value / (actual extruded length / target extruded length)
 ```
 
+after calculating a new esteps value use the `m92` cmd provided by marlin to set the new esteps value.
+
+```
+m92 e[XXX]
+```
+
+after *extensive** estep testing 😵 using the stocker prusa i3 mk3s setup with the bondtech gears with my mosquito hotend it appears the default esteps value is **153**
+
+```
+m92 e153
+```
 
 ## useful links
 
