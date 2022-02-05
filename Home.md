@@ -17,7 +17,7 @@ unfortunately github wikis don't render content the same way github code repos d
 
 [lnk1]: <https://github.com/ipatch/Marlin/wiki/README>
 
-## building a custom _closed loop **gates** GT2 timing belt_
+## building a custom _closed loop **gatesⓇ** GT2 timing belt_
 
 <a name="build-closed-loop-gt2-belt"></a>
 
