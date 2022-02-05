@@ -143,7 +143,10 @@ m92 e153
 
 - [x] skr v1.3 brd, use the second hotend block/port to possibly control 🤔 my part cooling fan, by maybe varying the voltage if at all possible.
     > my part cooling fan is a 12V two wire fan (non PWM).
-    - apparently doing a _double take_ on my skr v1.3 board there appears to be a mosfet for the part cooling pan port ie. pin `2.3`
+    - apparently doing a _double take_ on my skr v1.3 board there appears to be a mosfet for the part cooling fan port ie. pin `2.3`
+    - also, marlin has a configuration setting for enabling PWM via software, however an annoying noise 🔉 can be heard from the PSU when this is enabled and the part cooling fan is running.
+    - but apparently to get the best (PWM) results from the part cooling fan with only 2 wires, is to tie/connect the GND ⏚ wire of the part cooling fan directly to the board bypassing the buck converter (stepping down 24V from PSU to 12V for noctua fans). then run the 12V 🔴 from the buck converter output to the fan.
+    - > the buck converter requires both a ⏚⚫️🔴 wires to receive power, but only the 12V out from the converter is required to power the fanas the PWM singal comes across the ⏚ wire directly from the SKR v1.3 board. setting all this up allows me to bypass software PWM in the marlin config, and hopefully prevent the PSU from making anonying noise when the part cooling fan is activated.
 - [ ] first thing to print, support structures (feet) thingy that holds squish balls.
     > the squish balls i purchased amz are ~ 40mm in diameter
     > https://www.thingiverse.com/thing:2772861
