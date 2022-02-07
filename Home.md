@@ -141,6 +141,14 @@ m92 e153
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] #print https://www.prusaprinters.org/prints/129024-reprack-system-by-repkord
+  - it'd be nice to get some things up off the ground ☹️
+- [x] #cr10sprusa #build need to build make new harness for new hotend fan setup PWM and buck converters
+- [ ] #marlin create a custom command to clean the nozzle (petg) raise z 100mm, then set temp of hotend to ~ 190ºC
+- [x] finish reviewing/comparing different **super slicer** settings.
+- [x] **need to** print new prusa style extruder body that can hold the smaller style inductive proble while also work with a mosquito hotend.
+  - https://www.thingiverse.com/thing:3515782/files
+  - hopefully those ☝️ parts will be compatible with 10mm x carriage rods 🤞.
 - [x] skr v1.3 brd, use the second hotend block/port to possibly control 🤔 my part cooling fan, by maybe varying the voltage if at all possible.
     > my part cooling fan is a 12V two wire fan (non PWM).
     - apparently doing a _double take_ on my skr v1.3 board there appears to be a mosfet for the part cooling fan port ie. pin `2.3`
@@ -154,6 +162,7 @@ m92 e153
 - [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
   > ordered a box of m5 x 8mm button head screws for 2020 Al extrusion corner brackets.
 - [ ] #marlin scroll bottom status line on my 12864 display
+- [ ] #marlin #lcd 12864 toggle between print time & time remaining
 - [ ] do some searching for filament dry boxes
 - [ ] update **crearibo** SVG graphic for facebook group (it's the least i could probably do, for such an awesome group).
 - [ ] what are the physical limitations of my **4240/42-40** y axis stepper motor?
