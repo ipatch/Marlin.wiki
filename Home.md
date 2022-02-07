@@ -141,6 +141,11 @@ m92 e153
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] #print little pirate wheel for extruder motor 🤡🏴‍☠️ _extruder motor spinner_
+  - https://thangs.com/ZackFreedman/Extruder-Rotation-Pirate-Wheel-11870
+  - ordered some 8mm x 3mm magnets that should attach to the extruder motor
+  - original youtube video with meta 3d prints https://www.youtube.com/watch?v=o6N7IJfzT8Q
+- [ ] #build install new idler spring and bolt after switching out filaments.
 - [ ] #print https://www.prusaprinters.org/prints/129024-reprack-system-by-repkord
   - it'd be nice to get some things up off the ground ☹️
 - [x] #cr10sprusa #build need to build make new harness for new hotend fan setup PWM and buck converters
