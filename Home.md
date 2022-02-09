@@ -141,6 +141,11 @@ m92 e153
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] #print mosquito fan shroud in a filament other than PETG
+  - https://www.thingiverse.com/thing:3515782/files
+  - https://www.prusaprinters.org/en/prints/57217-i3-mk3s-printable-parts
+  - [ ] purchase some ASA or get somebody who can print ASA to print the fan shroud for me.
+  - [ ] print the fan shroud in PETG, just see how it will fit with new prusa/mosquito extruder asm
 - [ ] #print little pirate wheel for extruder motor 🤡🏴‍☠️ _extruder motor spinner_
   - https://thangs.com/ZackFreedman/Extruder-Rotation-Pirate-Wheel-11870
   - ordered some 8mm x 3mm magnets that should attach to the extruder motor
