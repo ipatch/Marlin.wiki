@@ -54,6 +54,12 @@ the new inductive probe, the one i purchased from caribou3d.com [TODO insert lin
 
 > the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the tip of the nozzle/bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
+## building / upgrading / extruder assembly / mosquito hotend
+
+it turns out my extrusion issues were related to the grub/set screw coming loose on the bondtech gear attached to the stepper motor.
+
+i'm going to experiment with using loctite bule 🔵🗜 to see if that will help the set screw from slipping out and loosing grip on the stepper motor shaft.
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
@@ -151,7 +157,7 @@ m92 e153
   - ordered some 8mm x 3mm magnets that should attach to the extruder motor
   - original youtube video with meta 3d prints https://www.youtube.com/watch?v=o6N7IJfzT8Q
 - [ ] #build install new idler spring and bolt after switching out filaments.
-- [ ] #print https://www.prusaprinters.org/prints/129024-reprack-system-by-repkord
+- [ ] #print https://www.prusaprinters.org/prints/129024-reprack-system-by-repkord filament spool holders
   - it'd be nice to get some things up off the ground ☹️
 - [x] #cr10sprusa #build need to build make new harness for new hotend fan setup PWM and buck converters
 - [ ] #marlin create a custom command to clean the nozzle (petg) raise z 100mm, then set temp of hotend to ~ 190ºC
