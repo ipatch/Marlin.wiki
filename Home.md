@@ -44,6 +44,8 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 ## building / upgrading / upgrading inductive probe
 
+<a name="build-upgrade-to-inductive-probe"></a>
+
 the existing inductive probe that i purchased from amz [TODO insert link] had the below wiring scheme
 
 - 🔵 blue wire - gnd VDC-
@@ -54,12 +56,26 @@ the new inductive probe, the one i purchased from caribou3d.com [TODO insert lin
 
 > the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the tip of the nozzle/bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
+after installing the PINDA probe i purchased from caribou3d i ran a `m48` test and got the below results
+
+```
+Mean: -0.055000 Min: -0.063 Max: -0.047 Range: 0.015
+Standard Deviation: 0.005590
+```
+
 ## building / upgrading / extruder assembly / mosquito hotend
+
+<a name="build-upgrade-extruder-asm-mosquito-hotend"></a>
 
 it turns out my extrusion issues were related to the grub/set screw coming loose on the bondtech gear attached to the stepper motor.
 
 i'm going to experiment with using loctite bule 🔵🗜 to see if that will help the set screw from slipping out and loosing grip on the stepper motor shaft.
 
+## building / upgrading / 10mm smooth rod
+
+<a name="build-upgrade-10mm-smooth-rods"></a>
+
+it appears the caribou3d mk3 _clone_ uses 370mm smooth rods for the **x axis** whereas the ones i purchased via amz following the crearibo are ~ 420mm
 ## tuning printer
 
 <a name="tuning-printer"></a>
@@ -141,13 +157,25 @@ m92 e153
 - https://teachingtechyt.github.io/calibration.html **a great guide for setting up a new printer**
 - https://www.youtube.com/watch?v=BkqkGk_-dgo **great explanation of comparing 0.9º to 1.8º stepper motors**
 
+### useful links / notes
+
+<a name="useful-links-notes"></a>
+
+**feb 17, 2022**, i needed to figure out how much orange 🟠 prusament PETG i had left on my spool. after removing the remaining filament from the spool it appears an empty prusament spool weighs ~= 200 grams give or take a gram. my postal scale picked a weight of 7.0 ounces. and superslicer cormined in the slicing settings that the weight with _just_ the spool is ~ **200 grams**
+
 ## todos
 
 <a name="todos"></a>
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [x] ❓ #marlin, what what is the stock gear ratio for the prusa i3 extruder asm with the bondtech gears
+  - so asking in the prusa discord there was a response where a user stated that stock gear ration using bondtech gears attached to the extruder motor and using the stock prusa i3 parts that the extruder setup with the bondtech gears has a **1:1** gear ratio.
+- [x] ❓ #marlin, how to configure marlin for a 0.9º stepper motor
+  - so the easy solution for using a 0.9º degree stepper motor may be to just double the current steps/mm value
+    - haven't fully tested that though.
 - [ ] #print mosquito fan shroud in a filament other than PETG
+  - using the metal duct taping along with kapton tape seemed to have done a good job at preventing warping on my existing fan shroud.
   - https://www.thingiverse.com/thing:3515782/files
   - https://www.prusaprinters.org/en/prints/57217-i3-mk3s-printable-parts
   - [ ] purchase some ASA or get somebody who can print ASA to print the fan shroud for me.
