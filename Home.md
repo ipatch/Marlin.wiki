@@ -54,7 +54,7 @@ the existing inductive probe that i purchased from amz [TODO insert link] had th
 
 the new inductive probe, the one i purchased from caribou3d.com [TODO insert link] is a 4 wire inductive probe
 
-> the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the tip of the nozzle/bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
+> the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
 after installing the PINDA probe i purchased from caribou3d i ran a `m48` test and got the below results
 
@@ -62,6 +62,10 @@ after installing the PINDA probe i purchased from caribou3d i ran a `m48` test a
 Mean: -0.055000 Min: -0.063 Max: -0.047 Range: 0.015
 Standard Deviation: 0.005590
 ```
+
+using the stock prusa extruder asm i have the following nozzle to probe offsets with my mosquito hotend
+
+the center of the probe is **24mm** to the right of the nozzle and **9.6** behind the nozzle, ie. **24mm X+, 9.6mm Y+** for configuring marlin
 
 ## building / upgrading / extruder assembly / mosquito hotend
 
@@ -76,6 +80,17 @@ i'm going to experiment with using loctite bule 🔵🗜 to see if that will hel
 <a name="build-upgrade-10mm-smooth-rods"></a>
 
 it appears the caribou3d mk3 _clone_ uses 370mm smooth rods for the **x axis** whereas the ones i purchased via amz following the crearibo are ~ 420mm
+
+i updated the STL file for the caribou3d x motor mount to hopefully 🤞 accept a creality based limit switch.
+
+the creality limit, endstop uses coarse thread M3 screws x 8mm
+
+> before using purchased linear bearings from amz, remove the oil that is present on the bearing using an ultrasonic cleaner or some other soaking method. the oil does not act a a lubricant but rather as an anti corrosive agent to prevent the bearing from rusting 🦀
+
+for a good example on how to pack a linear bearing with grease [see][see.lnk1]
+
+[see.lnk1]: <https://youtu.be/UYvhYjkBFTY?t=330>
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
