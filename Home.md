@@ -188,6 +188,8 @@ m92 e153
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [x] ❓ #superGlue how long does it take for super glue to fully cure/set?
+  - loctite super glue will fully cure within 24 hours
 - [x] ❓ #marlin, what what is the stock gear ratio for the prusa i3 extruder asm with the bondtech gears
   - so asking in the prusa discord there was a response where a user stated that stock gear ration using bondtech gears attached to the extruder motor and using the stock prusa i3 parts that the extruder setup with the bondtech gears has a **1:1** gear ratio.
 - [x] ❓ #marlin, how to configure marlin for a 0.9º stepper motor
