@@ -95,6 +95,10 @@ when installing the linear bearings in the x axis mounts see the following pictu
 
 [see.lnk2]: <https://help.prusa3d.com/en/guide/3-x-axis-assembly_27464#27576>
 
+### .. / .. / .. / xy idler assembly
+
+i cut a shaft from a m3 bolt with an ~= length of 14.8mm to hold in the idler bearing
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
