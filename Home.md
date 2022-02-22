@@ -91,6 +91,10 @@ for a good example on how to pack a linear bearing with grease [see][see.lnk1]
 
 [see.lnk1]: <https://youtu.be/UYvhYjkBFTY?t=330>
 
+when installing the linear bearings in the x axis mounts see the following picture [📸][see.lnk2]
+
+[see.lnk2]: <https://help.prusa3d.com/en/guide/3-x-axis-assembly_27464#27576>
+
 ## tuning printer
 
 <a name="tuning-printer"></a>
