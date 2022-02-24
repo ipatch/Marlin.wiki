@@ -75,6 +75,8 @@ it turns out my extrusion issues were related to the grub/set screw coming loose
 
 i'm going to experiment with using loctite bule 🔵🗜 to see if that will help the set screw from slipping out and loosing grip on the stepper motor shaft.
 
+when removing and inserting a new nozzle (e3d style) into the mosquito hotend torque the nozzle to **1.5 Nm**
+
 ## building / upgrading / 10mm smooth rod
 
 <a name="build-upgrade-10mm-smooth-rods"></a>
