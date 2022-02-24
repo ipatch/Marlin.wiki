@@ -77,6 +77,11 @@ i'm going to experiment with using loctite bule 🔵🗜 to see if that will hel
 
 when removing and inserting a new nozzle (e3d style) into the mosquito hotend torque the nozzle to **1.5 Nm**
 
+the slice engineering website has a list of adapters for their hotends
+
+  - https://www.sliceengineering.com/pages/shop-by-printer#adapters
+  - https://www.thingiverse.com/thing:3515782/files (the adapter the slice site links to for prusa style extruder assemblies)
+
 ## building / upgrading / 10mm smooth rod
 
 <a name="build-upgrade-10mm-smooth-rods"></a>
