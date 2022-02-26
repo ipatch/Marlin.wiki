@@ -67,6 +67,11 @@ using the stock prusa extruder asm i have the following nozzle to probe offsets 
 
 the center of the probe is **24mm** to the right of the nozzle and **9.6** behind the nozzle, ie. **24mm X+, 9.6mm Y+** for configuring marlin
 
+### .. / .. / .. / useful links
+
+- stackexchange / 3dprinting, great explanation of prusa PINDA probe v2
+  - https://3dprinting.stackexchange.com/questions/11283/how-to-wire-p-i-n-d-a-v2-to-an-skr-v1-3-board
+
 ## building / upgrading / extruder assembly / mosquito hotend
 
 <a name="build-upgrade-extruder-asm-mosquito-hotend"></a>
@@ -81,6 +86,13 @@ the slice engineering website has a list of adapters for their hotends
 
   - https://www.sliceengineering.com/pages/shop-by-printer#adapters
   - https://www.thingiverse.com/thing:3515782/files (the adapter the slice site links to for prusa style extruder assemblies)
+
+use 35mm bolts to mount the front part labeled **HOT** to the extruder assembly body.
+
+use 20mm bolts to mount the back cover top (caribou3d) to the extruder assembly body
+
+bondtech has a decent writeup for upgrading a prusa i3 with a mosquito hotend
+  - https://support.bondtech.se/Guide/02.+Prusa+i3+MK2.5S+-+MK3S+-+Mosquito+Upgrade+Kit+-+Installation/49
 
 ## building / upgrading / 10mm smooth rod
 
@@ -183,6 +195,8 @@ m92 e153
 
 <a name="useful-links"></a>
 
+- https://forum.prusaprinters.org/forum/original-prusa-i3-mk3s-mk3-user-mods-octoprint-enclosures-nozzles/comparison-of-original-bearings-misumi-lmu8-and-vesconite-polymer-bushings/
+  - ☝️ prusa forum thread comparing different bearings, ie. stock, misumi, and polymer (videos included) 👍
 - https://www.youtube.com/watch?v=KmacCkV7jG8 **upgrading prusa style extruder assembly with a mosquito hotend**
 - https://teachingtechyt.github.io/calibration.html **a great guide for setting up a new printer**
 - https://www.youtube.com/watch?v=BkqkGk_-dgo **great explanation of comparing 0.9º to 1.8º stepper motors**
@@ -198,6 +212,10 @@ m92 e153
 <a name="todos"></a>
 
 > reverse order thingy, newer **todo** items are added to the top of this list
+
+- [ ] review the below part/upgrade for the prusa mk3s, ie. r4 extruder mod filament path alignment and indirect fiament sensor
+  - https://www.myminifactory.com/object/3d-print-86329
+  - https://www.myminifactory.com/object/3d-print-81846
 
 - [x] ❓ #superGlue how long does it take for super glue to fully cure/set?
   - loctite super glue will fully cure within 24 hours
