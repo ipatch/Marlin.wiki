@@ -114,6 +114,18 @@ when installing the linear bearings in the x axis mounts see the following pictu
 
 [see.lnk2]: <https://help.prusa3d.com/en/guide/3-x-axis-assembly_27464#27576>
 
+### .. / .. / .. / questions
+
+- [ ] what size bolts did i use for the bottom back cover **caribou**
+  - i believe i used a 35mm bolt for the top mount as that has to go through cable holder to mount the bottom back cover
+  - i used **20mm** bolts for the bottom two holes of the **caribou** back bottom cover
+  - i used **20mm** bolts for the top two holes of the **caribou** back top cover
+- [ ] update the XY idler so the screw hole does not go all the way through, using a longer screw can cause it bind on the belt thus preventing the extruder asm from moving along the x axis
+- [ ] update the XY idler to use/fit the prusa style square nuts [INSERT_LINK_NAME] the current **caribou** XY idler has a larger size hole to hold the nuts, thus they slip out, and did not fit well. 👎
+- [ ] what size of bolt goes through x idler mount to screw into the XY idler?
+  - [INSERT_SIZE_OF_BOLT] **caribou**
+- [ ] update **mosquito** fan shroud so an allen key can go through for easier disassembly
+
 ### .. / .. / .. / xy idler assembly
 
 i cut a shaft from a m3 bolt with an ~= length of 14.8mm to hold in the idler bearing
