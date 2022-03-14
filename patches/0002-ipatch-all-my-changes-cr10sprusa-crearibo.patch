@@ -1,0 +1,1007 @@
+From 9a3392312bc78f47c818f1adf002bf97372aa5ba Mon Sep 17 00:00:00 2001
+From: chris <chris.r.jones.1983@gmail.com>
+Date: Mon, 14 Mar 2022 16:14:48 -0500
+Subject: [PATCH] ipatch, all my changes #cr10sprusa #crearibo
+
+---
+ Marlin/Configuration.h     | 166 +++++++++++++++++++++++--------------
+ Marlin/Configuration_adv.h |  76 ++++++++---------
+ README.md                  | 157 +++++++++++------------------------
+ platformio.ini             |   2 +-
+ 4 files changed, 195 insertions(+), 206 deletions(-)
+
+diff --git a/Marlin/Configuration.h b/Marlin/Configuration.h
+index c2d5dced28..122aea988f 100644
+--- a/Marlin/Configuration.h
++++ b/Marlin/Configuration.h
+@@ -69,7 +69,7 @@
+ // @section info
+ 
+ // Author info of this build printed to the host during boot and M115
+-#define STRING_CONFIG_H_AUTHOR "(none, default config)" // Who made the changes.
++#define STRING_CONFIG_H_AUTHOR "github.com/ipatch"  // NOTE: ipatch
+ //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
+ 
+ /**
+@@ -96,7 +96,7 @@
+ 
+ // Choose the name from boards.h that matches your setup
+ #ifndef MOTHERBOARD
+-  #define MOTHERBOARD BOARD_RAMPS_14_EFB
++  #define MOTHERBOARD BOARD_BTT_SKR_V1_3 // NOTE: ipatch
+ #endif
+ 
+ /**
+@@ -107,7 +107,12 @@
+  *
+  * :[-1, 0, 1, 2, 3, 4, 5, 6, 7]
+  */
+-#define SERIAL_PORT 0
++
++// NOTE ipatch, when serial port is set to `-1` raspbian can't see the emu USB serial port
++//  ie. /dev/ttyAMC0, however if `SERIAL_PORT` is set to -1 then pronotoface can interface
++//  with board when connected via USB on macOS
++
++#define SERIAL_PORT -1
+ 
+ /**
+  * Serial Port Baud Rate
+@@ -143,11 +148,13 @@
+ //#define BLUETOOTH
+ 
+ // Name displayed in the LCD "Ready" message and Info menu
+-//#define CUSTOM_MACHINE_NAME "3D Printer"
++// NOTE:  ipatch, current date format [month day year], ie. [Apr 29 2020]
++// todo try and streamline to [May 4, 22]
++#define CUSTOM_MACHINE_NAME __DATE__" " __TIME__" ipatchs cr10sprusa, marlin build"
+ 
+ // Printer's unique ID, used by some programs to differentiate between machines.
+ // Choose your own or use a service like https://www.uuidgenerator.net/version4
+-//#define MACHINE_UUID "00000000-0000-0000-0000-000000000000"
++#define MACHINE_UUID "00000000-0000-0000-0000-000000000042"
+ 
+ /**
+  * Define the number of coordinated linear axes.
+@@ -496,7 +503,12 @@
+  *   999 : Dummy Table that ALWAYS reads 100°C or the temperature defined below.
+  *
+  */
+-#define TEMP_SENSOR_0 1
++
++// NOTE: ipatch, https://www.youtube.com/watch?v=AjB0ZucPf9s
++//
++// NOTE:  ipatch use slice engineering 450ºC therm with mosiquto
++#define TEMP_SENSOR_0 67
++
+ #define TEMP_SENSOR_1 0
+ #define TEMP_SENSOR_2 0
+ #define TEMP_SENSOR_3 0
+@@ -504,8 +516,11 @@
+ #define TEMP_SENSOR_5 0
+ #define TEMP_SENSOR_6 0
+ #define TEMP_SENSOR_7 0
+-#define TEMP_SENSOR_BED 0
+-#define TEMP_SENSOR_PROBE 0
++
++#define TEMP_SENSOR_BED 1 // NOTE: ipatch
++
++#define TEMP_SENSOR_PROBE 1 // NOTE: ipatch, using pinda v2 probe with thermistor the num 1 refers to the type of thermistor
++
+ #define TEMP_SENSOR_CHAMBER 0
+ #define TEMP_SENSOR_COOLER 0
+ #define TEMP_SENSOR_BOARD 0
+@@ -565,7 +580,7 @@
+ // Above this temperature the heater will be switched off.
+ // This can protect components from overheating, but NOT from shorts and failures.
+ // (Use MINTEMP for thermistor short/failure protection.)
+-#define HEATER_0_MAXTEMP 275
++#define HEATER_0_MAXTEMP 330 // NOTE: ipatch, exp, as LCD won't go above 275 with the above 330 setting
+ #define HEATER_1_MAXTEMP 275
+ #define HEATER_2_MAXTEMP 275
+ #define HEATER_3_MAXTEMP 275
+@@ -573,7 +588,10 @@
+ #define HEATER_5_MAXTEMP 275
+ #define HEATER_6_MAXTEMP 275
+ #define HEATER_7_MAXTEMP 275
+-#define BED_MAXTEMP      150
++
++// #define BED_MAXTEMP      150 // NOTE: ipatch, marlin default
++#define BED_MAXTEMP      110
++
+ #define CHAMBER_MAXTEMP  60
+ 
+ /**
+@@ -598,8 +616,8 @@
+ #define PID_K1 0.95      // Smoothing factor within any PID loop
+ 
+ #if ENABLED(PIDTEMP)
+-  //#define PID_EDIT_MENU         // Add PID editing to the "Advanced Settings" menu. (~700 bytes of PROGMEM)
+-  //#define PID_AUTOTUNE_MENU     // Add PID auto-tuning to the "Advanced Settings" menu. (~250 bytes of PROGMEM)
++  #define PID_EDIT_MENU         // Add PID editing to the "Advanced Settings" menu. (~700 bytes of PROGMEM)
++  #define PID_AUTOTUNE_MENU     // Add PID auto-tuning to the "Advanced Settings" menu. (~250 bytes of PROGMEM)
+   //#define PID_PARAMS_PER_HOTEND // Uses separate PID parameters for each extruder (useful for mismatched extruders)
+                                   // Set/get with gcode: M301 E[extruder number, 0-2]
+ 
+@@ -610,9 +628,11 @@
+     #define DEFAULT_Ki_LIST {   1.08,   1.08 }
+     #define DEFAULT_Kd_LIST { 114.00, 114.00 }
+   #else
+-    #define DEFAULT_Kp  22.20
++    // NOTE: ipatch, new pid values after prusa conversion, and 60W heater cart
++    // REF: https://www.amazon.com/gp/product/B08CNCHC29/
++    #define DEFAULT_Kp  13.83
+     #define DEFAULT_Ki   1.08
+-    #define DEFAULT_Kd 114.00
++    #define DEFAULT_Kd 044.37
+   #endif
+ #endif // PIDTEMP
+ 
+@@ -633,7 +653,7 @@
+  * heater. If your configuration is significantly different than this and you don't understand
+  * the issues involved, don't use bed PID until someone else verifies that your hardware works.
+  */
+-//#define PIDTEMPBED
++#define PIDTEMPBED
+ 
+ //#define BED_LIMIT_SWITCHING
+ 
+@@ -651,9 +671,12 @@
+ 
+   // 120V 250W silicone heater into 4mm borosilicate (MendelMax 1.5+)
+   // from FOPDT model - kp=.39 Tp=405 Tdead=66, Tc set to 79.2, aggressive factor of .15 (vs .1, 1, 10)
+-  #define DEFAULT_bedKp 10.00
+-  #define DEFAULT_bedKi .023
+-  #define DEFAULT_bedKd 305.4
++
++
++  // NOTE: ipatch, new heatbed pid tune values after prusa conversion
++  #define DEFAULT_bedKp 110.88
++  #define DEFAULT_bedKi 20.90
++  #define DEFAULT_bedKd 392.20
+ 
+   // FIND YOUR OWN: "M303 E-1 C8 S90" to run autotune on the bed at 90 degreesC for 8 cycles.
+ #endif // PIDTEMPBED
+@@ -727,7 +750,8 @@
+  * Note: For Bowden Extruders make this large enough to allow load/unload.
+  */
+ #define PREVENT_LENGTHY_EXTRUDE
+-#define EXTRUDE_MAXLENGTH 200
++// #define EXTRUDE_MAXLENGTH 200 // marlin default
++#define EXTRUDE_MAXLENGTH 500 // NOTE: ipatch
+ 
+ //===========================================================================
+ //======================== Thermal Runaway Protection =======================
+@@ -804,9 +828,9 @@
+ #define ENDSTOPPULLUPS
+ #if DISABLED(ENDSTOPPULLUPS)
+   // Disable ENDSTOPPULLUPS to set pullups individually
+-  //#define ENDSTOPPULLUP_XMIN
+-  //#define ENDSTOPPULLUP_YMIN
+-  //#define ENDSTOPPULLUP_ZMIN
++  #define ENDSTOPPULLUP_XMIN
++  #define ENDSTOPPULLUP_YMIN
++  #define ENDSTOPPULLUP_ZMIN
+   //#define ENDSTOPPULLUP_IMIN
+   //#define ENDSTOPPULLUP_JMIN
+   //#define ENDSTOPPULLUP_KMIN
+@@ -816,7 +840,7 @@
+   //#define ENDSTOPPULLUP_IMAX
+   //#define ENDSTOPPULLUP_JMAX
+   //#define ENDSTOPPULLUP_KMAX
+-  //#define ENDSTOPPULLUP_ZMIN_PROBE
++  #define ENDSTOPPULLUP_ZMIN_PROBE
+ #endif
+ 
+ // Enable pulldown for all endstops to prevent a floating state
+@@ -853,6 +877,9 @@
+ #define K_MAX_ENDSTOP_INVERTING false // Set to true to invert the logic of the endstop.
+ #define Z_MIN_PROBE_ENDSTOP_INVERTING false // Set to true to invert the logic of the probe.
+ 
++// NOTE ipatch, SEE: https://www.youtube.com/watch?v=ONpKxkil16Q
++// i have a NPN inductive sensor,  see: https://youtu.be/G-TwWfUzXpc?t=246
++
+ /**
+  * Stepper Drivers
+  *
+@@ -871,9 +898,9 @@
+  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
+  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'L6470', 'L6474', 'POWERSTEP01', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC26X', 'TMC26X_STANDALONE', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
+  */
+-#define X_DRIVER_TYPE  A4988
+-#define Y_DRIVER_TYPE  A4988
+-#define Z_DRIVER_TYPE  A4988
++#define X_DRIVER_TYPE  TMC2208
++#define Y_DRIVER_TYPE  TMC2208
++#define Z_DRIVER_TYPE  TMC2208
+ //#define X2_DRIVER_TYPE A4988
+ //#define Y2_DRIVER_TYPE A4988
+ //#define Z2_DRIVER_TYPE A4988
+@@ -882,7 +909,7 @@
+ //#define I_DRIVER_TYPE  A4988
+ //#define J_DRIVER_TYPE  A4988
+ //#define K_DRIVER_TYPE  A4988
+-#define E0_DRIVER_TYPE A4988
++#define E0_DRIVER_TYPE TMC2208
+ //#define E1_DRIVER_TYPE A4988
+ //#define E2_DRIVER_TYPE A4988
+ //#define E3_DRIVER_TYPE A4988
+@@ -891,6 +918,13 @@
+ //#define E6_DRIVER_TYPE A4988
+ //#define E7_DRIVER_TYPE A4988
+ 
++
++//
++// NOTE:  ipatch, are my endstop pins interruptable with my SKR v1.3 board
++// NOTE: ipatch, https://reprap.org/forum/read.php?415,861799,861814#msg-861814
++// NOTE: below setting valid only if endstops are constantly set to ON
++//
++
+ // Enable this feature if all enabled endstop pins are interrupt-capable.
+ // This will remove the need to poll the interrupt pins, saving many CPU cycles.
+ //#define ENDSTOP_INTERRUPTS_FEATURE
+@@ -932,12 +966,19 @@
+  */
+ //#define DISTINCT_E_FACTORS
+ 
++// NOTE: ipatch, cr10s pro
++// NOTE: ipatch, https://www.matterhackers.com/news/3d-printer-firmware-settings-stepper-motor-configuration
++// #define EStepsmm 153 // stock extruder assembly, with stock creality 42-40 stepper motor
++
++// NOTE: ipatch used overture black petg with pronterface to calculate esteps value
++#define ESTEPSMM 280 // upgraded extruder motor to e3d compact/powerful 0.9º stepper motor
++
+ /**
+  * Default Axis Steps Per Unit (steps/mm)
+  * Override with M92
+  *                                      X, Y, Z [, I [, J [, K]]], E0 [, E1[, E2...]]
+  */
+-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 500 }
++#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, ESTEPSMM }
+ 
+ /**
+  * Default Max Feed Rate (mm/s)
+@@ -1024,6 +1065,7 @@
+  *
+  * See https://github.com/synthetos/TinyG/wiki/Jerk-Controlled-Motion-Explained
+  */
++// TODO: ipatch, look into s curve acceleration
+ //#define S_CURVE_ACCELERATION
+ 
+ //===========================================================================
+@@ -1061,6 +1103,7 @@
+  *      - normally-open switches to 5V and D32.
+  */
+ //#define Z_MIN_PROBE_PIN 32 // Pin 32 is the RAMPS default
++#define Z_MIN_PROBE_PIN P1_25 // specify pin on skr v1.3 brd
+ 
+ /**
+  * Probe Type
+@@ -1080,7 +1123,7 @@
+  * A Fix-Mounted Probe either doesn't deploy or needs manual deployment.
+  *   (e.g., an inductive probe or a nozzle-based probe-switch.)
+  */
+-//#define FIX_MOUNTED_PROBE
++#define FIX_MOUNTED_PROBE
+ 
+ /**
+  * Use the nozzle as the probe, as with a conductive
+@@ -1200,7 +1243,10 @@
+  *     |    [-]    |
+  *     O-- FRONT --+
+  */
+-#define NOZZLE_TO_PROBE_OFFSET { 10, 10, 0 }
++
++// #define NOZZLE_TO_PROBE_OFFSET { 10, 10, 0 } // NOTE: ipatch, marlin default
++#define NOZZLE_TO_PROBE_OFFSET { 24, 9.6, -0.625 } // X right+, Y back+
++
+ 
+ // Most probes should stay away from the edges of the bed, but
+ // with NOZZLE_AS_PROBE this can be negative for a wider probing area.
+@@ -1315,7 +1361,7 @@
+ //#define DELAY_BEFORE_PROBING 200  // (ms) To prevent vibrations from triggering piezo sensors
+ 
+ // Require minimum nozzle and/or bed temperature for probing
+-//#define PREHEAT_BEFORE_PROBING
++#define PREHEAT_BEFORE_PROBING
+ #if ENABLED(PREHEAT_BEFORE_PROBING)
+   #define PROBING_NOZZLE_TEMP 120   // (°C) Only applies to E0 at this time
+   #define PROBING_BED_TEMP     50
+@@ -1351,9 +1397,9 @@
+ // @section machine
+ 
+ // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
+-#define INVERT_X_DIR false
+-#define INVERT_Y_DIR true
+-#define INVERT_Z_DIR false
++#define INVERT_X_DIR true // NOTE: ipatch, cr10sprusa conversion
++#define INVERT_Y_DIR false // NOTE: ipatch, cr10sprusa conversion
++#define INVERT_Z_DIR true
+ //#define INVERT_I_DIR false
+ //#define INVERT_J_DIR false
+ //#define INVERT_K_DIR false
+@@ -1385,7 +1431,7 @@
+ //#define Z_HOMING_HEIGHT  4      // (mm) Minimal Z height before homing (G28) for Z clearance above the bed, clamps, ...
+                                   // Be sure to have this much clearance over your Z_MAX_POS to prevent grinding.
+ 
+-//#define Z_AFTER_HOMING  10      // (mm) Height to move to after homing Z
++#define Z_AFTER_HOMING  30      // (mm) Height to move to after homing Z
+ 
+ // Direction of endstops when homing; 1=MAX, -1=MIN
+ // :[-1,1]
+@@ -1399,8 +1445,8 @@
+ // @section machine
+ 
+ // The size of the printable area
+-#define X_BED_SIZE 200
+-#define Y_BED_SIZE 200
++#define X_BED_SIZE 310
++#define Y_BED_SIZE 310
+ 
+ // Travel limits (mm) after homing, corresponding to endstop positions.
+ #define X_MIN_POS 0
+@@ -1408,7 +1454,7 @@
+ #define Z_MIN_POS 0
+ #define X_MAX_POS X_BED_SIZE
+ #define Y_MAX_POS Y_BED_SIZE
+-#define Z_MAX_POS 200
++#define Z_MAX_POS 300
+ //#define I_MIN_POS 0
+ //#define I_MAX_POS 50
+ //#define J_MIN_POS 0
+@@ -1567,7 +1613,7 @@
+ //#define AUTO_BED_LEVELING_3POINT
+ //#define AUTO_BED_LEVELING_LINEAR
+ //#define AUTO_BED_LEVELING_BILINEAR
+-//#define AUTO_BED_LEVELING_UBL
++#define AUTO_BED_LEVELING_UBL
+ //#define MESH_BED_LEVELING
+ 
+ /**
+@@ -1575,7 +1621,7 @@
+  * these options to restore the prior leveling state or to always enable
+  * leveling immediately after G28.
+  */
+-//#define RESTORE_LEVELING_AFTER_G28
++#define RESTORE_LEVELING_AFTER_G28
+ //#define ENABLE_LEVELING_AFTER_G28
+ 
+ /**
+@@ -1633,7 +1679,7 @@
+ #if EITHER(AUTO_BED_LEVELING_LINEAR, AUTO_BED_LEVELING_BILINEAR)
+ 
+   // Set the number of grid points per dimension.
+-  #define GRID_MAX_POINTS_X 3
++  #define GRID_MAX_POINTS_X 5
+   #define GRID_MAX_POINTS_Y GRID_MAX_POINTS_X
+ 
+   // Probe along the Y axis, advancing X after each column
+@@ -1663,13 +1709,13 @@
+   //========================= Unified Bed Leveling ============================
+   //===========================================================================
+ 
+-  //#define MESH_EDIT_GFX_OVERLAY   // Display a graphics overlay while editing the mesh
++  #define MESH_EDIT_GFX_OVERLAY   // Display a graphics overlay while editing the mesh
+ 
+   #define MESH_INSET 1              // Set Mesh bounds as an inset region of the bed
+   #define GRID_MAX_POINTS_X 10      // Don't use more than 15 points per axis, implementation limited.
+   #define GRID_MAX_POINTS_Y GRID_MAX_POINTS_X
+ 
+-  //#define UBL_HILBERT_CURVE       // Use Hilbert distribution for less travel when probing multiple points
++  #define UBL_HILBERT_CURVE       // Use Hilbert distribution for less travel when probing multiple points
+ 
+   #define UBL_MESH_EDIT_MOVES_Z     // Sophisticated users prefer no movement of nozzle
+   #define UBL_SAVE_ACTIVE_ON_M500   // Save the currently active mesh in the current slot on M500
+@@ -1677,7 +1723,7 @@
+   //#define UBL_Z_RAISE_WHEN_OFF_MESH 2.5 // When the nozzle is off the mesh, this value is used
+                                           // as the Z-Height correction value.
+ 
+-  //#define UBL_MESH_WIZARD         // Run several commands in a row to get a complete mesh
++  #define UBL_MESH_WIZARD         // Run several commands in a row to get a complete mesh
+ 
+ #elif ENABLED(MESH_BED_LEVELING)
+ 
+@@ -1706,7 +1752,7 @@
+ #endif
+ 
+ // Add a menu item to move between bed corners for manual bed adjustment
+-//#define LEVEL_BED_CORNERS
++#define LEVEL_BED_CORNERS
+ 
+ #if ENABLED(LEVEL_BED_CORNERS)
+   #define LEVEL_CORNERS_INSET_LFRB { 30, 30, 30, 30 } // (mm) Left, Front, Right, Back insets
+@@ -1767,7 +1813,7 @@
+  * - Allows Z homing only when XY positions are known and trusted.
+  * - If stepper drivers sleep, XY homing may be required again before Z homing.
+  */
+-//#define Z_SAFE_HOMING
++#define Z_SAFE_HOMING
+ 
+ #if ENABLED(Z_SAFE_HOMING)
+   #define Z_SAFE_HOMING_X_POINT X_CENTER  // X point for Z homing
+@@ -1852,13 +1898,13 @@
+  *   M501 - Read settings from EEPROM. (i.e., Throw away unsaved changes)
+  *   M502 - Revert settings to "factory" defaults. (Follow with M500 to init the EEPROM.)
+  */
+-//#define EEPROM_SETTINGS     // Persistent storage with M500 and M501
++#define EEPROM_SETTINGS     // Persistent storage with M500 and M501
+ //#define DISABLE_M503        // Saves ~2700 bytes of PROGMEM. Disable for release!
+ #define EEPROM_CHITCHAT       // Give feedback on EEPROM commands. Disable to save PROGMEM.
+ #define EEPROM_BOOT_SILENT    // Keep M503 quiet and only give errors during first load
+ #if ENABLED(EEPROM_SETTINGS)
+   //#define EEPROM_AUTO_INIT  // Init EEPROM automatically on any errors.
+-  //#define EEPROM_INIT_NOW   // Init EEPROM on first boot after a new build.
++  #define EEPROM_INIT_NOW   // Init EEPROM on first boot after a new build.
+ #endif
+ 
+ //
+@@ -1892,9 +1938,9 @@
+ #define PREHEAT_1_TEMP_CHAMBER 35
+ #define PREHEAT_1_FAN_SPEED     0 // Value from 0 to 255
+ 
+-#define PREHEAT_2_LABEL       "ABS"
+-#define PREHEAT_2_TEMP_HOTEND 240
+-#define PREHEAT_2_TEMP_BED    110
++#define PREHEAT_2_LABEL       "petg prepare"
++#define PREHEAT_2_TEMP_HOTEND 190
++#define PREHEAT_2_TEMP_BED    75
+ #define PREHEAT_2_TEMP_CHAMBER 35
+ #define PREHEAT_2_FAN_SPEED     0 // Value from 0 to 255
+ 
+@@ -1909,7 +1955,7 @@
+  *    P1  Raise the nozzle always to Z-park height.
+  *    P2  Raise the nozzle by Z-park amount, limited to Z_MAX_POS.
+  */
+-//#define NOZZLE_PARK_FEATURE
++#define NOZZLE_PARK_FEATURE
+ 
+ #if ENABLED(NOZZLE_PARK_FEATURE)
+   // Specify a park position as { X, Y, Z_raise }
+@@ -2034,7 +2080,7 @@
+  *
+  * View the current statistics with M78.
+  */
+-//#define PRINTCOUNTER
++#define PRINTCOUNTER
+ #if ENABLED(PRINTCOUNTER)
+   #define PRINTCOUNTER_SAVE_INTERVAL 60 // (minutes) EEPROM save interval during print
+ #endif
+@@ -2125,7 +2171,7 @@
+  * SD Card support is disabled by default. If your controller has an SD slot,
+  * you must uncomment the following option or it won't work.
+  */
+-//#define SDSUPPORT
++#define SDSUPPORT
+ 
+ /**
+  * SD CARD: ENABLE CRC
+@@ -2172,7 +2218,7 @@
+ //
+ //  Set this option if CLOCKWISE causes values to DECREASE
+ //
+-//#define REVERSE_ENCODER_DIRECTION
++#define REVERSE_ENCODER_DIRECTION
+ 
+ //
+ // This option reverses the encoder direction for navigating LCD menus.
+@@ -2195,7 +2241,7 @@
+ //
+ // Add individual axis homing items (Home X, Home Y, and Home Z) to the LCD menu.
+ //
+-//#define INDIVIDUAL_AXIS_HOMING_MENU
++#define INDIVIDUAL_AXIS_HOMING_MENU
+ //#define INDIVIDUAL_AXIS_HOMING_SUBMENU
+ 
+ //
+@@ -2204,7 +2250,7 @@
+ // If you have a speaker that can produce tones, enable it here.
+ // By default Marlin assumes you have a buzzer with a fixed frequency.
+ //
+-//#define SPEAKER
++#define SPEAKER
+ 
+ //
+ // The duration and frequency for the UI feedback sound.
+@@ -2213,8 +2259,8 @@
+ // Note: Test audio output with the G-Code:
+ //  M300 S<frequency Hz> P<duration ms>
+ //
+-//#define LCD_FEEDBACK_FREQUENCY_DURATION_MS 2
+-//#define LCD_FEEDBACK_FREQUENCY_HZ 5000
++#define LCD_FEEDBACK_FREQUENCY_DURATION_MS 2
++#define LCD_FEEDBACK_FREQUENCY_HZ 5000
+ 
+ //=============================================================================
+ //======================== LCD / Controller Selection =========================
+@@ -2385,7 +2431,7 @@
+ // RepRapDiscount FULL GRAPHIC Smart Controller
+ // https://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller
+ //
+-//#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
++#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+ 
+ //
+ // K.3D Full Graphic Smart Controller
+diff --git a/Marlin/Configuration_adv.h b/Marlin/Configuration_adv.h
+index d78e63100e..1707c1a78c 100644
+--- a/Marlin/Configuration_adv.h
++++ b/Marlin/Configuration_adv.h
+@@ -533,7 +533,7 @@
+ // When first starting the main fan, run it at full speed for the
+ // given number of milliseconds.  This gets the fan spinning reliably
+ // before setting a PWM value. (Does not work with software PWM for fan on Sanguinololu)
+-//#define FAN_KICKSTART_TIME 100
++#define FAN_KICKSTART_TIME 100
+ 
+ // Some coolers may require a non-zero "off" state.
+ //#define FAN_OFF_PWM  1
+@@ -1041,7 +1041,7 @@
+  * Set DISABLE_INACTIVE_? 'true' to shut down axis steppers after an idle period.
+  * The Deactive Time can be overridden with M18 and M84. Set to 0 for No Timeout.
+  */
+-#define DEFAULT_STEPPER_DEACTIVE_TIME 120
++#define DEFAULT_STEPPER_DEACTIVE_TIME 600
+ #define DISABLE_INACTIVE_X true
+ #define DISABLE_INACTIVE_Y true
+ #define DISABLE_INACTIVE_Z true  // Set 'false' if the nozzle could fall onto your printed part!
+@@ -1276,7 +1276,7 @@
+ #endif
+ 
+ // Play a beep when the feedrate is changed from the Status Screen
+-//#define BEEP_ON_FEEDRATE_CHANGE
++#define BEEP_ON_FEEDRATE_CHANGE
+ #if ENABLED(BEEP_ON_FEEDRATE_CHANGE)
+   #define FEEDRATE_CHANGE_BEEP_DURATION   10
+   #define FEEDRATE_CHANGE_BEEP_FREQUENCY 440
+@@ -1288,7 +1288,7 @@
+ //#define LCD_BACKLIGHT_TIMEOUT 30 // (s) Timeout before turning off the backlight
+ 
+ #if HAS_BED_PROBE && EITHER(HAS_MARLINUI_MENU, HAS_TFT_LVGL_UI)
+-  //#define PROBE_OFFSET_WIZARD       // Add a Probe Z Offset calibration option to the LCD menu
++  #define PROBE_OFFSET_WIZARD       // Add a Probe Z Offset calibration option to the LCD menu
+   #if ENABLED(PROBE_OFFSET_WIZARD)
+     /**
+      * Enable to init the Probe Z-Offset when starting the Wizard.
+@@ -1298,7 +1298,7 @@
+     //#define PROBE_OFFSET_WIZARD_START_Z -4.0
+ 
+     // Set a convenient position to do the calibration (probing point and nozzle/bed-distance)
+-    //#define PROBE_OFFSET_WIZARD_XY_POS { X_CENTER, Y_CENTER }
++    #define PROBE_OFFSET_WIZARD_XY_POS { X_CENTER, Y_CENTER }
+   #endif
+ #endif
+ 
+@@ -1321,7 +1321,7 @@
+   #endif
+ 
+   // Include a page of printer information in the LCD Main Menu
+-  //#define LCD_INFO_MENU
++  #define LCD_INFO_MENU
+   #if ENABLED(LCD_INFO_MENU)
+     //#define LCD_PRINTER_INFO_IS_BOOTSCREEN // Show bootscreen(s) instead of Printer Info pages
+   #endif
+@@ -1335,7 +1335,7 @@
+ #endif // HAS_MARLINUI_MENU
+ 
+ #if ANY(HAS_DISPLAY, DWIN_LCD_PROUI, DWIN_CREALITY_LCD_JYERSUI)
+-  //#define SOUND_MENU_ITEM   // Add a mute option to the LCD menu
++  #define SOUND_MENU_ITEM   // Add a mute option to the LCD menu
+ #endif
+ 
+ #if EITHER(HAS_DISPLAY, DWIN_LCD_PROUI)
+@@ -1350,10 +1350,10 @@
+   #endif
+ 
+   // Scroll a longer status message into view
+-  //#define STATUS_MESSAGE_SCROLLING
++  #define STATUS_MESSAGE_SCROLLING
+ 
+   // On the Info Screen, display XY with one decimal place when possible
+-  //#define LCD_DECIMAL_SMALL_XY
++  #define LCD_DECIMAL_SMALL_XY
+ 
+   // Add an 'M73' G-code to set the current percentage
+   //#define LCD_SET_PROGRESS_MANUALLY
+@@ -1536,7 +1536,7 @@
+   //#define LONG_FILENAME_HOST_SUPPORT    // Get the long filename of a file/folder with 'M33 <dosname>' and list long filenames with 'M20 L'
+   //#define LONG_FILENAME_WRITE_SUPPORT   // Create / delete files with long filenames via M28, M30, and Binary Transfer Protocol
+ 
+-  //#define SCROLL_LONG_FILENAMES         // Scroll long filenames in the SD card menu
++  #define SCROLL_LONG_FILENAMES         // Scroll long filenames in the SD card menu
+ 
+   //#define SD_ABORT_NO_COOLDOWN          // Leave the heaters on after Stop Print (not recommended!)
+ 
+@@ -1632,7 +1632,7 @@
+    *
+    * :[ 'LCD', 'ONBOARD', 'CUSTOM_CABLE' ]
+    */
+-  //#define SDCARD_CONNECTION LCD
++  #define SDCARD_CONNECTION ONBOARD
+ 
+   // Enable if SD detect is rendered useless (e.g., by using an SD extender)
+   //#define NO_SD_DETECT
+@@ -1723,7 +1723,7 @@
+   //#define STATUS_ALT_FAN_BITMAP     // Use the alternative fan bitmap
+   //#define STATUS_FAN_FRAMES 3       // :[0,1,2,3,4] Number of fan animation frames
+   //#define STATUS_HEAT_PERCENT       // Show heating in a progress bar
+-  //#define BOOT_MARLIN_LOGO_ANIMATED // Animated Marlin logo. Costs ~3260 (or ~940) bytes of PROGMEM.
++  #define BOOT_MARLIN_LOGO_ANIMATED // Animated Marlin logo. Costs ~3260 (or ~940) bytes of PROGMEM.
+ 
+   // Frivolous Game Options
+   //#define MARLIN_BRICKOUT
+@@ -1951,7 +1951,7 @@
+  *
+  * Warning: Does not respect endstops!
+  */
+-//#define BABYSTEPPING
++#define BABYSTEPPING
+ #if ENABLED(BABYSTEPPING)
+   //#define INTEGRATED_BABYSTEPPING         // EXPERIMENTAL integration of babystepping into the Stepper ISR
+   //#define BABYSTEP_WITHOUT_HOMING
+@@ -1962,7 +1962,7 @@
+   #define BABYSTEP_MULTIPLICATOR_Z  1       // (steps or mm) Steps or millimeter distance for each Z babystep
+   #define BABYSTEP_MULTIPLICATOR_XY 1       // (steps or mm) Steps or millimeter distance for each XY babystep
+ 
+-  //#define DOUBLECLICK_FOR_Z_BABYSTEPPING  // Double-click on the Status Screen for Z Babystepping.
++  #define DOUBLECLICK_FOR_Z_BABYSTEPPING  // Double-click on the Status Screen for Z Babystepping.
+   #if ENABLED(DOUBLECLICK_FOR_Z_BABYSTEPPING)
+     #define DOUBLECLICK_MAX_INTERVAL 1250   // Maximum interval between clicks, in milliseconds.
+                                             // Note: Extra time may be added to mitigate controller latency.
+@@ -1974,10 +1974,10 @@
+ 
+   //#define BABYSTEP_DISPLAY_TOTAL          // Display total babysteps since last G28
+ 
+-  //#define BABYSTEP_ZPROBE_OFFSET          // Combine M851 Z and Babystepping
++  #define BABYSTEP_ZPROBE_OFFSET          // Combine M851 Z and Babystepping
+   #if ENABLED(BABYSTEP_ZPROBE_OFFSET)
+     //#define BABYSTEP_HOTEND_Z_OFFSET      // For multiple hotends, babystep relative Z offsets
+-    //#define BABYSTEP_ZPROBE_GFX_OVERLAY   // Enable graphical overlay on Z-offset editor
++    #define BABYSTEP_ZPROBE_GFX_OVERLAY   // Enable graphical overlay on Z-offset editor
+   #endif
+ #endif
+ 
+@@ -1998,10 +1998,10 @@
+  *
+  * See https://marlinfw.org/docs/features/lin_advance.html for full instructions.
+  */
+-//#define LIN_ADVANCE
++#define LIN_ADVANCE
+ #if ENABLED(LIN_ADVANCE)
+   //#define EXTRA_LIN_ADVANCE_K // Enable for second linear advance constants
+-  #define LIN_ADVANCE_K 0.22    // Unit: mm compression per 1mm/s extruder speed
++  #define LIN_ADVANCE_K 0.11    // Unit: mm compression per 1mm/s extruder speed
+   //#define LA_DEBUG            // If enabled, this will generate debug information output over USB.
+   //#define EXPERIMENTAL_SCURVE // Enable this option to permit S-Curve Acceleration
+   //#define ALLOW_LOW_EJERK     // Allow a DEFAULT_EJERK value of <10. Recommended for direct drive hotends.
+@@ -2313,7 +2313,7 @@
+  * Currently handles M108, M112, M410, M876
+  * NOTE: Not yet implemented for all platforms.
+  */
+-//#define EMERGENCY_PARSER
++#define EMERGENCY_PARSER
+ 
+ /**
+  * Realtime Reporting (requires EMERGENCY_PARSER)
+@@ -2342,7 +2342,7 @@
+ //#define NO_TIMEOUTS 1000 // Milliseconds
+ 
+ // Some clients will have this feature soon. This could make the NO_TIMEOUTS unnecessary.
+-//#define ADVANCED_OK
++#define ADVANCED_OK
+ 
+ // Printrun may have trouble receiving long strings all at once.
+ // This option inserts short delays between lines of serial output.
+@@ -2385,14 +2385,14 @@
+  *
+  * Note that M207 / M208 / M209 settings are saved to EEPROM.
+  */
+-//#define FWRETRACT
++#define FWRETRACT
+ #if ENABLED(FWRETRACT)
+   #define FWRETRACT_AUTORETRACT             // Override slicer retractions
+   #if ENABLED(FWRETRACT_AUTORETRACT)
+     #define MIN_AUTORETRACT             0.1 // (mm) Don't convert E moves under this length
+     #define MAX_AUTORETRACT            10.0 // (mm) Don't convert E moves over this length
+   #endif
+-  #define RETRACT_LENGTH                3   // (mm) Default retract length (positive value)
++  #define RETRACT_LENGTH                1   // (mm) Default retract length (positive value)
+   #define RETRACT_LENGTH_SWAP          13   // (mm) Default swap retract length (positive value)
+   #define RETRACT_FEEDRATE             45   // (mm/s) Default feedrate for retracting
+   #define RETRACT_ZRAISE                0   // (mm) Default retract Z-raise
+@@ -2500,7 +2500,7 @@
+  *
+  * Enable PARK_HEAD_ON_PAUSE to add the G-code M125 Pause and Park.
+  */
+-//#define ADVANCED_PAUSE_FEATURE
++#define ADVANCED_PAUSE_FEATURE
+ #if ENABLED(ADVANCED_PAUSE_FEATURE)
+   #define PAUSE_PARK_RETRACT_FEEDRATE         60  // (mm/s) Initial retract feedrate.
+   #define PAUSE_PARK_RETRACT_LENGTH            2  // (mm) Initial retract.
+@@ -2962,12 +2962,12 @@
+    * Use Trinamic's ultra quiet stepping mode.
+    * When disabled, Marlin will use spreadCycle stepping mode.
+    */
+-  #define STEALTHCHOP_XY
++  // #define STEALTHCHOP_XY // NOTE: ipatch, disable stealthchop mode
+   #define STEALTHCHOP_Z
+   #define STEALTHCHOP_I
+   #define STEALTHCHOP_J
+   #define STEALTHCHOP_K
+-  #define STEALTHCHOP_E
++  // #define STEALTHCHOP_E // NOTE: ipatch, disable stealthchop mode
+ 
+   /**
+    * Optimize spreadCycle chopper parameters by using predefined parameter sets
+@@ -2984,7 +2984,7 @@
+    * Define your own with:
+    * { <off_time[1..15]>, <hysteresis_end[-3..12]>, hysteresis_start[1..8] }
+    */
+-  #define CHOPPER_TIMING CHOPPER_DEFAULT_12V        // All axes (override below)
++  #define CHOPPER_TIMING CHOPPER_DEFAULT_24V        // All axes (override below)
+   //#define CHOPPER_TIMING_X  CHOPPER_TIMING        // For X Axes (override below)
+   //#define CHOPPER_TIMING_X2 CHOPPER_TIMING_X
+   //#define CHOPPER_TIMING_Y  CHOPPER_TIMING        // For Y Axes (override below)
+@@ -3016,7 +3016,7 @@
+    * M912 - Clear stepper driver overtemperature pre-warn condition flag.
+    * M122 - Report driver parameters (Requires TMC_DEBUG)
+    */
+-  //#define MONITOR_DRIVER_STATUS
++  #define MONITOR_DRIVER_STATUS
+ 
+   #if ENABLED(MONITOR_DRIVER_STATUS)
+     #define CURRENT_STEP_DOWN     50  // [mA]
+@@ -3119,7 +3119,7 @@
+    * Enable M122 debugging command for TMC stepper drivers.
+    * M122 S0/1 will enable continuous reporting.
+    */
+-  //#define TMC_DEBUG
++  #define TMC_DEBUG
+ 
+   /**
+    * You can set your own advanced settings by filling in predefined functions.
+@@ -3816,7 +3816,7 @@
+ //#define MEATPACK_ON_SERIAL_PORT_1
+ //#define MEATPACK_ON_SERIAL_PORT_2
+ 
+-//#define GCODE_CASE_INSENSITIVE  // Accept G-code sent to the firmware in lowercase
++#define GCODE_CASE_INSENSITIVE  // Accept G-code sent to the firmware in lowercase
+ 
+ //#define REPETIER_GCODE_M360     // Add commands originally from Repetier FW
+ 
+@@ -3860,21 +3860,21 @@
+  */
+ 
+ // Custom Menu: Main Menu
+-//#define CUSTOM_MENU_MAIN
++#define CUSTOM_MENU_MAIN
+ #if ENABLED(CUSTOM_MENU_MAIN)
+-  //#define CUSTOM_MENU_MAIN_TITLE "Custom Commands"
++  #define CUSTOM_MENU_MAIN_TITLE "Custom Commands"
+   #define CUSTOM_MENU_MAIN_SCRIPT_DONE "M117 User Script Done"
+   #define CUSTOM_MENU_MAIN_SCRIPT_AUDIBLE_FEEDBACK
+-  //#define CUSTOM_MENU_MAIN_SCRIPT_RETURN   // Return to status screen after a script
++  #define CUSTOM_MENU_MAIN_SCRIPT_RETURN   // Return to status screen after a script
+   #define CUSTOM_MENU_MAIN_ONLY_IDLE         // Only show custom menu when the machine is idle
+ 
+-  #define MAIN_MENU_ITEM_1_DESC "Home & UBL Info"
+-  #define MAIN_MENU_ITEM_1_GCODE "G28\nG29 W"
+-  //#define MAIN_MENU_ITEM_1_CONFIRM          // Show a confirmation dialog before this action
++  #define MAIN_MENU_ITEM_1_DESC "begn day #1 pheat PETG"
++  #define MAIN_MENU_ITEM_1_GCODE "M140 S" STRINGIFY(PREHEAT_2_TEMP_BED) "\nM104 S" STRINGIFY(PREHEAT_2_TEMP_HOTEND)
++//#define MAIN_MENU_ITEM_1_CONFIRM          // Show a confirmation dialog before this action
+ 
+-  #define MAIN_MENU_ITEM_2_DESC "Preheat for " PREHEAT_1_LABEL
+-  #define MAIN_MENU_ITEM_2_GCODE "M140 S" STRINGIFY(PREHEAT_1_TEMP_BED) "\nM104 S" STRINGIFY(PREHEAT_1_TEMP_HOTEND)
+-  //#define MAIN_MENU_ITEM_2_CONFIRM
++  #define MAIN_MENU_ITEM_2_DESC "begn day #2, home then UBL"
++  #define MAIN_MENU_ITEM_2_GCODE "g28\ng29p1\ng29 p3t\ng29 s1\ng29 f10.0\ng29a\nm500\ng29 l1"
++//#define MAIN_MENU_ITEM_2_CONFIRM
+ 
+   //#define MAIN_MENU_ITEM_3_DESC "Preheat for " PREHEAT_2_LABEL
+   //#define MAIN_MENU_ITEM_3_GCODE "M140 S" STRINGIFY(PREHEAT_2_TEMP_BED) "\nM104 S" STRINGIFY(PREHEAT_2_TEMP_HOTEND)
+diff --git a/README.md b/README.md
+index 8b623b382e..22817b76d1 100644
+--- a/README.md
++++ b/README.md
+@@ -1,136 +1,79 @@
+-# Marlin 3D Printer Firmware
++## ❗️ Warning
+ 
+-![GitHub](https://img.shields.io/github/license/marlinfirmware/marlin.svg)
+-![GitHub contributors](https://img.shields.io/github/contributors/marlinfirmware/marlin.svg)
+-![GitHub Release Date](https://img.shields.io/github/release-date/marlinfirmware/marlin.svg)
+-[![Build Status](https://github.com/MarlinFirmware/Marlin/workflows/CI/badge.svg?branch=bugfix-2.0.x)](https://github.com/MarlinFirmware/Marlin/actions)
++This is an incomplete fork of Marlin 2.0.x to work with a _Creality_ **CR-10S Pro** 3d printer.  Some componentes of the printer remain stock, while other have been upgraded or removed entirely.
+ 
+-<img align="right" width=175 src="buildroot/share/pixmaps/logo/marlin-250.png" />
++## Preamble
+ 
+ Additional documentation can be found at the [Marlin Home Page](https://marlinfw.org/).
+ Please test this firmware and let us know if it misbehaves in any way. Volunteers are standing by!
+ 
+-## Marlin 2.0 Bugfix Branch
++- upgraded from stock touch screen to **12864 full graphics display**
++- upgraded from stock logic board to **SKR v1.3** with TMC 2208 v3 stepper drivers in UART mode
++- upgraded stock hot end to Mosquito hotend.
++- upgraded stock build plate to a ~~Wham Bam~~ with a PEX top layer / coating, and spent several hours scraping existing Al build surfaces.
++- ~~upgraded extruder to **zesty nimble v1**~~ upgrade hotend asm to prusa mk3s style
++- replaced stock build plate adjustment springs with nylon spacers
++- printer closely ressembles that of caribou or crearibo
+ 
+-__Not for production use. Use with caution!__
++> this fork of marlin has been tweaked to accommodate the above listed upgrades
+ 
+-Marlin 2.0 takes this popular RepRap firmware to the next level by adding support for much faster 32-bit and ARM-based boards while improving support for 8-bit AVR boards. Read about Marlin's decision to use a "Hardware Abstraction Layer" below.
++## Understanding Changes
+ 
+-This branch is for patches to the latest 2.0.x release version. Periodically this branch will form the basis for the next minor 2.0.x release.
++I've tried my best to list the changes I've made to the **Configuration.h** and **Configuration_Adv.h** files with `todo ipatch,` or `todo ipatch, ia github src` single line C style comments ie. `//`
+ 
+-Download earlier versions of Marlin on the [Releases page](https://github.com/MarlinFirmware/Marlin/releases).
++- **todo ipatch, ia github src** I'm using the `#define` statement described from the IA github Marlin fork linked below.
++- **todo ipatch** is a setting I tweaked, more than likely from watching a YouTube video.
+ 
+-## Building Marlin 2.0
++I've been modifying the source using VS Code on macOS, and have been building Marlin 2.0.x using the integrated Platform IO VS Code extension.
+ 
+-To build Marlin 2.0 you'll need [Arduino IDE 1.8.8 or newer](https://www.arduino.cc/en/main/software) or [PlatformIO](https://docs.platformio.org/en/latest/ide.html#platformio-ide). We've posted detailed instructions on [Building Marlin with Arduino](https://marlinfw.org/docs/basics/install_arduino.html) and [Building Marlin with PlatformIO for ReArm](https://marlinfw.org/docs/basics/install_rearm.html) (which applies well to other 32-bit boards).
++To build Marlin 2.0 you'll need [Arduino IDE 1.8.8 or newer](https://www.arduino.cc/en/main/software) or [PlatformIO](http://docs.platformio.org/en/latest/ide.html#platformio-ide). We've posted detailed instructions on [Building Marlin with Arduino](https://marlinfw.org/docs/basics/install_arduino.html) and [Building Marlin with PlatformIO for ReArm](https://marlinfw.org/docs/basics/install_rearm.html) (which applies well to other 32-bit boards).
+ 
+-## Hardware Abstraction Layer (HAL)
++This git repo tracks the upstream bugfix-branch of marlin 2.0 and I pull those changes into the same branch locally within this repo, then create a new branch from pulled in changes on my local fork of marlin then merge in my changes that I've applied to _configuration.h_ and _configuration_adv.h_ files, and try to squash all merge conflicts in the process.
+ 
+-Marlin 2.0 introduces a layer of abstraction so that all the existing high-level code can be built for 32-bit platforms while still retaining full 8-bit AVR compatibility. Retaining AVR compatibility and a single code-base is important to us, because we want to make sure that features and patches get as much testing and attention as possible, and that all platforms always benefit from the latest improvements.
++### alt git workflow
+ 
+-### Current HALs
++If shit hits the fan, (and it will) checkout upstream changes into local bugfix branch, then create a new branch from upstream bugfix branch and merge each file independently until the build succeeds.
+ 
+-  #### AVR (8-bit)
++- Marlin/Configuration.h
++- Marlin/Configuration_adv.h
++- Marlin/_Bootscreen.h
++- Marlin/_Statusscreen.h
++- README.md _this file, **not** its upstream counterpart_
++- platofrmio.ini
+ 
+-  board|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Arduino AVR](https://www.arduino.cc/)|ATmega, ATTiny, etc.|16-20MHz|64-256k|2-16k|5V|no
++To merge in each of the modified files one by one using git from a CLI.
+ 
+-  #### DUE
++```shell
++cd "project root"
++git checkout -b fresh-new-bugfix-2.0-branch-from-upstream
++git checkout --patch previous-custom-marlin-branch Marlin/Configuration.h
++```
+ 
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Arduino Due](https://www.arduino.cc/en/Guide/ArduinoDue), [RAMPS-FD](https://www.reprap.org/wiki/RAMPS-FD), etc.|[SAM3X8E ARM-Cortex M3](https://www.microchip.com/wwwproducts/en/ATsam3x8e)|84MHz|512k|64+32k|3.3V|no
++## Future Upgrades
+ 
+-  #### ESP32
++- ~~install Zesty Nimble~~
++- ~~install wambam build plate~~
+ 
+-  board|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [ESP32](https://www.espressif.com/en/products/hardware/esp32/overview)|Tensilica Xtensa LX6|160-240MHz variants|---|---|3.3V|---
++## Inspiration
+ 
+-  #### LPC1768 / LPC1769
++This fork has added settings from watching various YouTube videos _too many to link to every single video_.  And has also been heavily inspired by the [InsanityAutomation fork](https://github.com/InsanityAutomation/Marlin) of Marlin, and more specifically ~~the [CrealityDwin_2.0](https://github.com/InsanityAutomation/Marlin/tree/CrealityDwin_2.0) branch from the InsanityAutomation fork of Marlin~~.
+ 
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Re-ARM](https://www.kickstarter.com/projects/1245051645/re-arm-for-ramps-simple-32-bit-upgrade)|[LPC1768 ARM-Cortex M3](https://www.nxp.com/products/microcontrollers-and-processors/arm-based-processors-and-mcus/lpc-cortex-m-mcus/lpc1700-cortex-m3/512kb-flash-64kb-sram-ethernet-usb-lqfp100-package:LPC1768FBD100)|100MHz|512k|32+16+16k|3.3-5V|no
+-  [MKS SBASE](https://reprap.org/forum/read.php?13,499322)|LPC1768 ARM-Cortex M3|100MHz|512k|32+16+16k|3.3-5V|no
+-  [Selena Compact](https://github.com/Ales2-k/Selena)|LPC1768 ARM-Cortex M3|100MHz|512k|32+16+16k|3.3-5V|no
+-  [Azteeg X5 GT](https://www.panucatt.com/azteeg_X5_GT_reprap_3d_printer_controller_p/ax5gt.htm)|LPC1769 ARM-Cortex M3|120MHz|512k|32+16+16k|3.3-5V|no
+-  [Smoothieboard](https://reprap.org/wiki/Smoothieboard)|LPC1769 ARM-Cortex M3|120MHz|512k|64k|3.3-5V|no
++## useful links
+ 
+-  #### SAMD51
++<a name="useful-links"></a>
+ 
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Adafruit Grand Central M4](https://www.adafruit.com/product/4064)|[SAMD51P20A ARM-Cortex M4](https://www.microchip.com/wwwproducts/en/ATSAMD51P20A)|120MHz|1M|256k|3.3V|yes
++- [**3dbeginners.com**, recycling 3d printing filament][lnk1]
+ 
+-  #### STM32F1
++[lnk1]: <https://www.3dbeginners.com/how-to-recycle-3d-printing-filament/>
+ 
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Arduino STM32](https://github.com/rogerclarkmelbourne/Arduino_STM32)|[STM32F1](https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html) ARM-Cortex M3|72MHz|256-512k|48-64k|3.3V|no
+-  [Geeetech3D GTM32](https://github.com/Geeetech3D/Diagram/blob/master/Rostock301/Hardware_GTM32_PRO_VB.pdf)|[STM32F1](https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html) ARM-Cortex M3|72MHz|256-512k|48-64k|3.3V|no
++## TODOs
+ 
+-  #### STM32F4
++<a name="todos"></a>
+ 
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [STEVAL-3DP001V1](https://www.st.com/en/evaluation-tools/steval-3dp001v1.html)|[STM32F401VE Arm-Cortex M4](https://www.st.com/en/microcontrollers-microprocessors/stm32f401ve.html)|84MHz|512k|64+32k|3.3-5V|yes
+-
+-  #### Teensy++ 2.0
+-
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Teensy++ 2.0](https://www.microchip.com/wwwproducts/en/AT90USB1286)|[AT90USB1286](https://www.microchip.com/wwwproducts/en/AT90USB1286)|16MHz|128k|8k|5V|no
+-
+-  #### Teensy 3.1 / 3.2
+-
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Teensy 3.2](https://www.pjrc.com/store/teensy32.html)|[MK20DX256VLH7](https://www.mouser.com/ProductDetail/NXP-Freescale/MK20DX256VLH7) ARM-Cortex M4|72MHz|256k|32k|3.3V-5V|yes
+-
+-  #### Teensy 3.5 / 3.6
+-
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Teensy 3.5](https://www.pjrc.com/store/teensy35.html)|[MK64FX512VMD12](https://www.mouser.com/ProductDetail/NXP-Freescale/MK64FX512VMD12) ARM-Cortex M4|120MHz|512k|192k|3.3-5V|yes
+-  [Teensy 3.6](https://www.pjrc.com/store/teensy36.html)|[MK66FX1M0VMD18](https://www.mouser.com/ProductDetail/NXP-Freescale/MK66FX1M0VMD18) ARM-Cortex M4|180MHz|1M|256k|3.3V|yes
+-
+-  #### Teensy 4.0 / 4.1
+-
+-  boards|processor|speed|flash|sram|logic|fpu
+-  ----|---------|-----|-----|----|-----|---
+-  [Teensy 4.0](https://www.pjrc.com/store/teensy40.html)|[IMXRT1062DVL6A](https://www.mouser.com/new/nxp-semiconductors/nxp-imx-rt1060-crossover-processor/) ARM-Cortex M7|600MHz|1M|2M|3.3V|yes
+-  [Teensy 4.1](https://www.pjrc.com/store/teensy41.html)|[IMXRT1062DVJ6A](https://www.mouser.com/new/nxp-semiconductors/nxp-imx-rt1060-crossover-processor/) ARM-Cortex M7|600MHz|1M|2M|3.3V|yes
+-
+-## Submitting Patches
+-
+-Proposed patches should be submitted as a Pull Request against the ([bugfix-2.0.x](https://github.com/MarlinFirmware/Marlin/tree/bugfix-2.0.x)) branch.
+-
+-- This branch is for fixing bugs and integrating any new features for the duration of the Marlin 2.0.x life-cycle.
+-- Follow the [Coding Standards](https://marlinfw.org/docs/development/coding_standards.html) to gain points with the maintainers.
+-- Please submit Feature Requests and Bug Reports to the [Issue Queue](https://github.com/MarlinFirmware/Marlin/issues/new/choose). Support resources are also listed there.
+-- Whenever you add new features, be sure to add tests to `buildroot/tests` and then run your tests locally, if possible.
+-  - It's optional: Running all the tests on Windows might take a long time, and they will run anyway on GitHub.
+-  - If you're running the tests on Linux (or on WSL with the code on a Linux volume) the speed is much faster.
+-  - You can use `make tests-all-local` or `make tests-single-local TEST_TARGET=...`.
+-  - If you prefer Docker you can use `make tests-all-local-docker` or `make tests-all-local-docker TEST_TARGET=...`.
+-
+-### [RepRap.org Wiki Page](https://reprap.org/wiki/Marlin)
+-
+-## Credits
+-
+-The current Marlin dev team consists of:
+-
+- - Scott Lahteine [[@thinkyhead](https://github.com/thinkyhead)] - USA &nbsp; [Donate](https://www.thinkyhead.com/donate-to-marlin) / Flattr: [![Flattr Scott](https://api.flattr.com/button/flattr-badge-small.png)](https://flattr.com/submit/auto?user_id=thinkyhead&url=https://github.com/MarlinFirmware/Marlin&title=Marlin&language=&tags=github&category=software)
+- - Roxanne Neufeld [[@Roxy-3D](https://github.com/Roxy-3D)] - USA
+- - Chris Pepper [[@p3p](https://github.com/p3p)] - UK
+- - Bob Kuhn [[@Bob-the-Kuhn](https://github.com/Bob-the-Kuhn)] - USA
+- - João Brazio [[@jbrazio](https://github.com/jbrazio)] - Portugal
+- - Erik van der Zalm [[@ErikZalm](https://github.com/ErikZalm)] - Netherlands &nbsp; [![Flattr Erik](https://api.flattr.com/button/flattr-badge-large.png)](https://flattr.com/submit/auto?user_id=ErikZalm&url=https://github.com/MarlinFirmware/Marlin&title=Marlin&language=&tags=github&category=software)
+-
+-## License
+-
+-Marlin is published under the [GPL license](/LICENSE) because we believe in open development. The GPL comes with both rights and obligations. Whether you use Marlin firmware as the driver for your open or closed-source product, you must keep Marlin open, and you must provide your compatible Marlin source code to end users upon request. The most straightforward way to comply with the Marlin license is to make a fork of Marlin on Github, perform your modifications, and direct users to your modified fork.
+-
+-While we can't prevent the use of this code in products (3D printers, CNC, etc.) that are closed source or crippled by a patent, we would prefer that you choose another firmware or, better yet, make your own.
++- [ ] setup a pin in the skr boards configuration pins file to map a pin for the filament run out sensor.
++- [x] convert printer to a smooth rail setup a la prusa style printer.
++- [ ] display **layer #** of **tot num of layers** on 12864 display
++- [ ] display **total time printing** and toggle between, **total time** & **remaining time**
++- [ ] setup custom boot logo _personal logo_ for marlin boot process on 12864 display.
++- [ ] see if it's possible to display the current speed of the current operation being performed.
++- [ ] make _heater gun_ detachable from 858D unit using 7 or 8 pin GX aviation style connector(s)
+diff --git a/platformio.ini b/platformio.ini
+index 0e50da2b73..769e6306f3 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -13,7 +13,7 @@
+ [platformio]
+ src_dir      = Marlin
+ boards_dir   = buildroot/share/PlatformIO/boards
+-default_envs = mega2560
++default_envs = LPC1768
+ include_dir  = Marlin
+ extra_configs =
+     ini/avr.ini
+-- 
+2.35.1
+
