@@ -29,7 +29,9 @@ the little [z sync bracket][thinglnk1] i printed a while back appears to have a 
 
 [thinglnk1]: <https://www.thingiverse.com/thing:4131038>
 
-using the little [INSERT THINGIVERSE LINK] gt2 belt joiner template to join an opened GT2 belt i lost ~ 1.1cm or 11mm from the overal lenght of the belt.
+using the [gt2 belt joiner template][thinglnk2] to join an opened GT2 belt i lost ~ 1.1cm or 11mm from the overal lenght of the belt.
+
+[thinglnk2]: <https://www.thingiverse.com/thing:1827260>
 
 with my current setup i should be able to have a **max belt** size of 84.2cm. with **minimum** size of 39.5, as to why my belt that i made (today jan 20, 2022) of ~780mm was too short 🤬
 
@@ -39,10 +41,12 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 <a name="building-working-with-2020-al-extrusions"></a>
 
-- i purchased some angled brackets TODO: [insert picture] TODO: [insert amz link] to make cr10sprusa more structural sturdy.
-  > the dimensonal accuracy of these corner / triangle brackers ~= 0.25mm of variation
+- i purchased some [angled, corner brackets][amzlnk1] TODO: [insert picture] to make cr10sprusa more structural sturdy.
+  > the dimensonal accuracy of these corner / triangle brackers ~= 0.25mm of variation <br />
   > the brackets are cast Aluminum with little notches to securely fit within the Aluminum extrusion.
   > using M5 x 8mm button head bolts seem to work the best, as the cap head bolts do not provide much if any clearance for mounting.
+
+[amzlnk1]: <https://www.amazon.com/dp/B07GGLYX9V>
 
 ## building / upgrading / upgrading inductive probe
 
