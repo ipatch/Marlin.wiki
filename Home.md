@@ -43,7 +43,7 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 - i purchased some [angled, corner brackets][amzlnk1] TODO: [insert picture] to make cr10sprusa more structural sturdy.
   > the dimensonal accuracy of these corner / triangle brackers ~= 0.25mm of variation <br />
-  > the brackets are cast Aluminum with little notches to securely fit within the Aluminum extrusion.
+  > the brackets are cast Aluminum with little notches to securely fit within the Aluminum extrusion. <br />
   > using M5 x 8mm button head bolts seem to work the best, as the cap head bolts do not provide much if any clearance for mounting.
 
 [amzlnk1]: <https://www.amazon.com/dp/B07GGLYX9V>
@@ -52,13 +52,17 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 <a name="build-upgrade-to-inductive-probe"></a>
 
-the existing inductive probe that i purchased from amz [TODO insert link] had the below wiring scheme
+the existing inductive probe that i purchased from [amz][amzlnk2]  had the below wiring scheme, and further sensing distance of 8mm
 
 - 🔵 blue wire - gnd VDC-
 - 🟤 brwn wire - 5   VDC+
 - ⚫️ blk  wire - signal
 
-the new inductive probe, the one i purchased from caribou3d.com [TODO insert link] is a 4 wire inductive probe
+[amzlnk2]: <https://www.amazon.com/gp/product/B01M1777XK/>
+
+the new inductive probe, the one i purchased from caribou3d.com [click me][cariboulnk1] is a 4 wire inductive probe
+
+[cariboulnk1]: <https://caribou3d.com/en/sensors/98-pinda-2-probe-sensor-for-3d-printers.html>
 
 > the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
@@ -126,8 +130,9 @@ when installing the linear bearings in the x axis mounts see the following pictu
   - i believe i used a 35mm bolt for the top mount as that has to go through cable holder to mount the bottom back cover
   - i used **20mm** bolts for the bottom two holes of the **caribou** back bottom cover
   - i used **20mm** bolts for the top two holes of the **caribou** back top cover
-- [ ] update the XY idler so the screw hole does not go all the way through, using a longer screw can cause it bind on the belt thus preventing the extruder asm from moving along the x axis
-- [ ] update the XY idler to use/fit the prusa style square nuts [INSERT_LINK_NAME] the current **caribou** XY idler has a larger size hole to hold the nuts, thus they slip out, and did not fit well. 👎
+- [x] ~~update the XY idler so the screw hole does not go all the way through, using a longer screw can cause it bind on the belt thus preventing the extruder asm from moving along the x axis~~
+  - i ended up designing my own xy idler using freecad [TODO insert img link showing both versions]
+- [x] ~~update the XY idler to use/fit the prusa style square nuts [INSERT_LINK_NAME] the current **caribou** XY idler has a larger size hole to hold the nuts, thus they slip out, and did not fit well.~~ 👎
 - [ ] what size of bolt goes through x idler mount to screw into the XY idler?
   - [INSERT_SIZE_OF_BOLT] **caribou**
 - [ ] update **mosquito** fan shroud so an allen key can go through for easier disassembly
@@ -135,6 +140,15 @@ when installing the linear bearings in the x axis mounts see the following pictu
 ### .. / .. / .. / xy idler assembly
 
 i cut a shaft from a m3 bolt with an ~= length of 14.8mm to hold in the idler bearing
+
+## building / working with the stock power supply
+
+there's a decent writeup about possible power supply issues with the cr10s pro in the following [instructable][instructablelnk1]
+
+i also asked a [question][redditlnk1] in the cr10 subreddit
+
+[instructablelnk1]: <https://www.instructables.com/Creality-CR10S-Pro-Y-Axis-Stepper-and-Power-Upgrad/>
+[redditlnk1]: <https://www.reddit.com/r/CR10/comments/tky5by/pulling_more_watts_than_power_supply_has/>
 
 ## tuning printer
 
@@ -231,7 +245,7 @@ m92 e153
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
-- [ ] review the below part/upgrade for the prusa mk3s, ie. r4 extruder mod filament path alignment and indirect fiament sensor
+- [ ] review the below part/upgrade for the prusa mk3s, ie. r4 extruder mod filament path alignment and indirect filament sensor
   - https://www.myminifactory.com/object/3d-print-86329
   - https://www.myminifactory.com/object/3d-print-81846
 
@@ -248,11 +262,11 @@ m92 e153
   - https://www.prusaprinters.org/en/prints/57217-i3-mk3s-printable-parts
   - [ ] purchase some ASA or get somebody who can print ASA to print the fan shroud for me.
   - [ ] print the fan shroud in PETG, just see how it will fit with new prusa/mosquito extruder asm
-- [ ] #print little pirate wheel for extruder motor 🤡🏴‍☠️ _extruder motor spinner_
+- [x] #print little pirate wheel for extruder motor 🤡🏴‍☠️ _extruder motor spinner_
   - https://thangs.com/ZackFreedman/Extruder-Rotation-Pirate-Wheel-11870
   - ordered some 8mm x 3mm magnets that should attach to the extruder motor
   - original youtube video with meta 3d prints https://www.youtube.com/watch?v=o6N7IJfzT8Q
-- [ ] #build install new idler spring and bolt after switching out filaments.
+- [x] #build install new idler spring and bolt after switching out filaments.
 - [ ] #print https://www.prusaprinters.org/prints/129024-reprack-system-by-repkord filament spool holders
   - it'd be nice to get some things up off the ground ☹️
 - [x] #cr10sprusa #build need to build make new harness for new hotend fan setup PWM and buck converters
@@ -267,15 +281,15 @@ m92 e153
     - also, marlin has a configuration setting for enabling PWM via software, however an annoying noise 🔉 can be heard from the PSU when the part cooling fan is on.
     - but apparently to get the best (PWM) results from the part cooling fan with only 2 wires, is to tie/connect the GND ⏚ wire of the part cooling fan directly to the board bypassing the buck converter (stepping down 24V from PSU to 12V for noctua fans). then run the 12V 🔴 from the buck converter output to the fan.
     - > the buck converter requires both a ⏚⚫️🔴 wires to receive power, but only the 12V out from the converter is required to power the fans. the PWM singal comes across the ⏚ wire directly from the SKR v1.3 board. this wiring requires **no** software PWM in the marlin config, and hopefully prevents the PSU from making anonying noise when the part cooling fan is on.
-- [ ] first thing to print, support structures (feet) thingy that holds squish balls.
+- [x] first thing to print, support structures (feet) thingy that holds squish balls.
     > the squish balls i purchased amz are ~ 40mm in diameter
     > https://www.thingiverse.com/thing:2772861
 - [ ] setup some post gcode after a print finishes
 - [x] **physical** order some m5 pan hold bolts for corner brackets. probably 5mm or 6mm in length
   > ordered a box of m5 x 8mm button head screws for 2020 Al extrusion corner brackets.
-- [ ] #marlin scroll bottom status line on my 12864 display
+- [x] #marlin scroll bottom status line on my 12864 display
 - [ ] #marlin #lcd 12864 toggle between print time & time remaining
-- [ ] do some searching for filament dry boxes
+- [ ] do some searching for filament dry boxes (cnc kitchen has a decent video about drying filament, search youtube history)
 - [ ] update **crearibo** SVG graphic for facebook group (it's the least i could probably do, for such an awesome group).
 - [ ] what are the physical limitations of my **4240/42-40** y axis stepper motor?
   - ...run through some gcode tests to find when the motor will start skipping steps.
