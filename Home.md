@@ -17,7 +17,7 @@ unfortunately github wikis don't render content the same way github code repos d
 
 [lnk1]: <https://github.com/ipatch/Marlin/wiki/README>
 
-## building a custom _closed loop **gatesⓇ** GT2 timing belt_
+## building / a custom _closed loop **gatesⓇ** GT2 timing belt_
 
 <a name="build-closed-loop-gt2-belt"></a>
 
@@ -25,7 +25,9 @@ for my particular use case i measured ~ 80cm length of 2GT belt (yeah i'm cheap)
 
 went back to the drawing board and with my current cr10sprusa build the outer edge of the left and right lead rods with the two gt2 16 tooth pully's attached to the lead rods measure ~ 39.5cm / ~ 395mm.
 
-the little z sync bracket TODO: [INSERT THINGIVERSE LINK] that i printed a while back appears to have a travel/adjustment/tension range of 4.6cm / 46mm.
+the little [z sync bracket][thinglnk1] i printed a while back appears to have a travel/adjustment/tension range of 4.6cm / 46mm.
+
+[thinglnk1]: <https://www.thingiverse.com/thing:4131038>
 
 using the little [INSERT THINGIVERSE LINK] gt2 belt joiner template to join an opened GT2 belt i lost ~ 1.1cm or 11mm from the overal lenght of the belt.
 
