@@ -48,7 +48,7 @@ with my current setup i should be able to have a **max belt** size of 84.2cm. wi
 
 [amzlnk1]: <https://www.amazon.com/dp/B07GGLYX9V>
 
-## building / upgrading / upgrading inductive probe
+## building / upgrading / inductive probe
 
 <a name="build-upgrade-to-inductive-probe"></a>
 
@@ -146,6 +146,8 @@ i cut a shaft from a m3 bolt with an ~= length of 14.8mm to hold in the idler be
 there's a decent writeup about possible power supply issues with the cr10s pro in the following [instructable][instructablelnk1]
 
 i also asked a [question][redditlnk1] in the cr10 subreddit
+
+there's a reddit post about a user using 3 different power supplies, https://www.reddit.com/r/CR10/comments/bi5evp/32bit_cr10spro/
 
 [instructablelnk1]: <https://www.instructables.com/Creality-CR10S-Pro-Y-Axis-Stepper-and-Power-Upgrad/>
 [redditlnk1]: <https://www.reddit.com/r/CR10/comments/tky5by/pulling_more_watts_than_power_supply_has/>
