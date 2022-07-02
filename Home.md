@@ -72,8 +72,8 @@ the new inductive probe, the one i purchased from caribou3d.com [click me][carib
 
 For my use case, the spare pin available on my skr v1.3 board is `1.25` and that digital pin is the pin closer to the **aux** port when looking at the board from the orientation of the following [image📸][lnk.media.1]
 
-[lnk.yt.1][https://www.youtube.com/watch?v=AjB0ZucPf9s]
-[lnk.media.1][https://raw.githubusercontent.com/wiki/ipatch/marlin/meida/skr-v1.3-pin-diagram.png"]
+[lnk.yt.1]: <https://www.youtube.com/watch?v=AjB0ZucPf9s>
+[lnk.media.1]: <https://raw.githubusercontent.com/wiki/ipatch/marlin/meida/skr-v1.3-pin-diagram.png">
 
 > the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
