@@ -64,6 +64,17 @@ the new inductive probe, the one i purchased from caribou3d.com [click me][carib
 
 [cariboulnk1]: <https://caribou3d.com/en/sensors/98-pinda-2-probe-sensor-for-3d-printers.html>
 
+[**great** youtube vid, settuping pinda 2 proble with marlin][lnk.yt.1]
+
+### notes, takeaways from watching above video.
+
+- using an skr based board the white ⚪️ wire can be hooked up to the third *th** connector on the board by its self as the other 3 wires are already wired up to the z endstop using the 5V logic from board. just make sure to wire up the white wire from the probe to the _data_ pin of the **th** connector of the board.
+
+For my use case, the spare pin available on my skr v1.3 board is `1.25` and that digital pin is the pin closer to the **aux** port when looking at the board from the orientation of the following [image📸][lnk.media.1]
+
+[lnk.yt.1][https://www.youtube.com/watch?v=AjB0ZucPf9s]
+[lnk.media.1][https://raw.githubusercontent.com/wiki/ipatch/marlin/meida/skr-v1.3-pin-diagram.png"]
+
 > the new smaller inductive probe has a smaller sensing distance ie. the probe needs to be mounted closer to the bed due to the fact that it probably requires less voltage. it however uses the same wiring scheme as above but has an additional ⚪️ white wire that is connected to a thermistor inside the probe
 
 after installing the PINDA probe i purchased from caribou3d i ran a `m48` test and got the below results
