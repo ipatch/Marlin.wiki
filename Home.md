@@ -70,7 +70,7 @@ the new inductive probe, the one i purchased from caribou3d.com [click me][carib
 
 - using an skr based board the white ⚪️ wire can be hooked up to the third *th** connector on the board by its self as the other 3 wires are already wired up to the z endstop using the 5V logic from board. just make sure to wire up the white wire from the probe to the _data_ pin of the **th** connector of the board.
 
-For my use case, the spare pin available on my skr v1.3 board is `1.25` and that digital pin is the pin closer to the **aux** port when looking at the board from the orientation of the following [image📸][lnk.media.1]
+For my use case, the spare pin available on my skr v1.3 board is `0.25` and that digital pin is the pin closer to the **aux** port when looking at the board from the orientation of the following [image📸][lnk.media.1]
 
 [lnk.yt.1]: <https://www.youtube.com/watch?v=AjB0ZucPf9s>
 [lnk.media.1]: <https://raw.githubusercontent.com/wiki/ipatch/marlin/media/skr-v1.3-pin-diagram.png>
