@@ -20,3 +20,9 @@ i purchased a generic ADXL345 accelerometer via amz, link below
 https://www.amazon.com/gp/product/B01DLG4OU6/
 
 per the reviews on the amazon site, i used a cat5e cable to connect the accelerometer from the rpi to the breakout pins.
+
+## klipper / tuning / calculating esteps
+
+ref: https://www.youtube.com/watch?v=T-knWbh1Gg8&list=PL7zrGeKp_8CRmVTuBaUQcHKlS9bJRU6vT
+
+as the author of the above video suggests when calculating the esteps for a direct drive printer remove the nozzle first because pushing the filament through the nozzle will vary the results of the estpes calculation.
