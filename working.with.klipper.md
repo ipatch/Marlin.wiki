@@ -26,3 +26,9 @@ per the reviews on the amazon site, i used a cat5e cable to connect the accelero
 ref: https://www.youtube.com/watch?v=T-knWbh1Gg8&list=PL7zrGeKp_8CRmVTuBaUQcHKlS9bJRU6vT
 
 as the author of the above video suggests when calculating the esteps for a direct drive printer remove the nozzle first because pushing the filament through the nozzle will vary the results of the estpes calculation.
+
+klipper uses the `rotation_distance` value to set the esteps for a stepper motor
+
+## klipper / tuning / fluid
+
+running the command `SAVE_CONFIG` from within the fluid web ui will require recopying the printer.cfg and relinking the file to this respected repo.
