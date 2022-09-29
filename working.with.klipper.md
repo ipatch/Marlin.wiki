@@ -38,3 +38,19 @@ running the command `SAVE_CONFIG` from within the fluid web ui will require reco
 for my current use case i have a raspberry pi connected to an skr v1.3 board via a USB cable, and currently the pi is powered independently of the printer. so when i turn off the printer for the day the pi stay powered on. when i begin a new day and power on the printer, i have to restart the klipper service on the printer. this is somewhat of a minor annoyance, thankfully this issue has been brought up in the past and a simple udev rule on the pi should resolve the issue. 🤞 see the following [github issue][ul2] for more information
 
 [ul2]: <https://github.com/Klipper3d/klipper/issues/835#issuecomment-441186301>
+
+### klipper / tuning / acceleration (speed test 🚤)
+
+found a pretty cool github repo for tunning printers (mostly voron related) but applies to most if not alll printers running klipper.
+
+https://github.com/AndrewEllis93/Print-Tuning-Guide/
+
+for my reference my printer uses two z-axis stepper motors from the stock cr10s pro, ie. the creality 42-34 (sort of a pancake stepper motor)
+
+## klipper / tuning / experimenting with tmc 2130 v3 stepper drivers
+
+i plan on using the z0 and e0 to control the z axis (ie the rasie lower of gantry with two indepenet stepper drivers)
+
+i will use the e1 stepper driver port on my skr v1.3 board to drive the extruder motor
+
+my existing stepper drivers are 2208, whereas i plan on using two tmc 2209 v3.1 stepper drivers for z-axis.
