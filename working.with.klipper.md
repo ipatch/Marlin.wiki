@@ -32,3 +32,9 @@ klipper uses the `rotation_distance` value to set the esteps for a stepper motor
 ## klipper / tuning / fluid
 
 running the command `SAVE_CONFIG` from within the fluid web ui will require recopying the printer.cfg and relinking the file to this respected repo.
+
+## klipper / tuning / misc
+
+for my current use case i have a raspberry pi connected to an skr v1.3 board via a USB cable, and currently the pi is powered independently of the printer. so when i turn off the printer for the day the pi stay powered on. when i begin a new day and power on the printer, i have to restart the klipper service on the printer. this is somewhat of a minor annoyance, thankfully this issue has been brought up in the past and a simple udev rule on the pi should resolve the issue. 🤞 see the following [github issue][ul2] for more information
+
+[ul2]: <https://github.com/Klipper3d/klipper/issues/835#issuecomment-441186301>
