@@ -5,6 +5,10 @@
 
 [ul1]: <https://www.youtube.com/watch?v=MaUU8stsZPo>
 
+## klipper / troubleshooting / misc
+
+⚠️ when troubleshooting my recent tmc 2209 stepper driver installation if the printer is setup with 5 stepper drivers and one of the cables is unplugged then the fluidd will not connect to the host klipper service. 🤨
+
 ## klipper / updating klipper itself
 
 https://www.klipper3d.org/FAQ.html#how-do-i-upgrade-to-the-latest-software
