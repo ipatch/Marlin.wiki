@@ -7,6 +7,8 @@
 
 ## klipper / troubleshooting / misc
 
+**fun fact** when tuning my printer, using the `test_speed` macro i was able to determine that my x-axis belt that moves my extruder asm back forth was too loose, thus causing the x-axis to skip steps. tightening the the idler asm on the right side of the gantry and rerunning the `test_speed` did not yield any lost steps. 👍
+
 **update** i think the below is a false positive because i unplugged a stepper motor and restarted the printer and it still booted up. 👍
 
 ⚠️ when troubleshooting my recent tmc 2209 stepper driver installation if the printer is setup with 5 stepper drivers and one of the cables is unplugged then the fluidd will not connect to the host klipper service. 🤨
