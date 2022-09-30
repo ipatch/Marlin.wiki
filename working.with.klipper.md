@@ -7,6 +7,8 @@
 
 ## klipper / troubleshooting / misc
 
+**update** i think the below is a false positive because i unplugged a stepper motor and restarted the printer and it still booted up. 👍
+
 ⚠️ when troubleshooting my recent tmc 2209 stepper driver installation if the printer is setup with 5 stepper drivers and one of the cables is unplugged then the fluidd will not connect to the host klipper service. 🤨
 
 ## klipper / updating klipper itself
