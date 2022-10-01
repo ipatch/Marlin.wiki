@@ -7,6 +7,14 @@
 
 ## klipper / troubleshooting / misc
 
+**fun fact** when using a tmc stp drv be it a 2208 or 2209 in UART mode for my skr board, i need to add a jumper to make the UART mode, ie. the issue that arrised with the below err message
+
+```
+Unable to read tmc uart 'extruder' register IFCNT
+```
+
+klipper was giving me that err msg, ☝️ because i did not have a physical jumper connected on my skr board.
+
 **fun fact** when tuning my printer, using the `test_speed` macro i was able to determine that my x-axis belt that moves my extruder asm back forth was too loose, thus causing the x-axis to skip steps. tightening the the idler asm on the right side of the gantry and rerunning the `test_speed` did not yield any lost steps. 👍
 
 **update** i think the below is a false positive because i unplugged a stepper motor and restarted the printer and it still booted up. 👍
