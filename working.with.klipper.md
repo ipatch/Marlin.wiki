@@ -21,6 +21,16 @@ klipper was giving me that err msg, ☝️ because i did not have a physical jum
 
 ⚠️ when troubleshooting my recent tmc 2209 stepper driver installation if the printer is setup with 5 stepper drivers and one of the cables is unplugged then the fluidd will not connect to the host klipper service. 🤨
 
+### klipper / troubleshooting / hotend, extruder
+
+recently (circa mid october 2022) i was getting clicking noises coming from my extruder motor 👎. long story short, the tensioner screw with spring that tightens the idler (bondtech gear) to the filament was too tight thus the audible click sound especially at higher speeds. 
+
+#### useful links
+
+- https://support.sliceengineering.com/portal/en/kb/articles/what-are-the-max-flow-rates-for-the-mosquito-mosquito-magnum
+- https://help.prusa3d.com/article/extruder-noises_2013
+- https://help.prusa3d.com/article/idler-screw-tension_177367
+
 ## klipper / updating klipper itself
 
 https://www.klipper3d.org/FAQ.html#how-do-i-upgrade-to-the-latest-software
