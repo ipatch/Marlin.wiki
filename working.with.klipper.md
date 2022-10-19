@@ -47,6 +47,8 @@ https://www.amazon.com/gp/product/B01DLG4OU6/
 
 per the reviews on the amazon site, i used a cat5e cable to connect the accelerometer from the rpi to the breakout pins.
 
+_for future me 👴🏼_ on my custom loom (cable) for my accelerometer the brown wire connects to the SDA pin on the accelerometer and per the klipper documentation connecto pin 19 on my rpi 4
+
 ## klipper / tuning / calculating esteps
 
 ref: https://www.youtube.com/watch?v=T-knWbh1Gg8&list=PL7zrGeKp_8CRmVTuBaUQcHKlS9bJRU6vT
