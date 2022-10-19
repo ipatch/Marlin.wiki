@@ -55,13 +55,19 @@ as the author of the above video suggests when calculating the esteps for a dire
 
 klipper uses the `rotation_distance` value to set the esteps for a stepper motor
 
+## klipper / tuning / hotend / mosquito
+
+i kindof have a frakenstein mosquito hotend at this point. i bought a replacement heatbreak (magnum) via amz 🤭 for a fraction of the price. and according to the official sliceenginnering help portal, they recommend using a retraction distance of the nozzle dia. for direct drive setups.
+
+https://support.sliceengineering.com/portal/en/kb/articles/does-the-mosquito-require-special-slicer-settings-what-about-retraction-settings
+
 ## klipper / tuning / fluid
 
 running the command `SAVE_CONFIG` from within the fluid web ui will require recopying the printer.cfg and relinking the file to this respected repo.
 
 ## klipper / tuning / misc
 
-for my current use case i have a raspberry pi connected to an skr v1.3 board via a USB cable, and currently the pi is powered independently of the printer. so when i turn off the printer for the day the pi stay powered on. when i begin a new day and power on the printer, i have to restart the klipper service on the printer. this is somewhat of a minor annoyance, thankfully this issue has been brought up in the past and a simple udev rule on the pi should resolve the issue. 🤞 see the following [github issue][ul2] for more information
+for my current use case i have a raspberry pi connected to an skr v1.3 board via a USB cable, and currently the pi is powered independently of the printer. so when i turn off the printer for the day the pi stays powered on. when i begin a new day, and power on the printer, i have to restart the klipper service on the pi. this is somewhat of a minor annoyance, thankfully this issue has been brought up in the past and a simple udev rule on the pi should resolve the issue. 🤞 see the following [github issue][ul2] for more information
 
 [ul2]: <https://github.com/Klipper3d/klipper/issues/835#issuecomment-441186301>
 
