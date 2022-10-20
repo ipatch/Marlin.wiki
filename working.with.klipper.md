@@ -1,9 +1,21 @@
 ## useful links
 
+<a name="useful-links"></a>
+
 - my [printer.cfg](klipper/printer.cfg)
 - a [great youtube][ul1] video about setting up klipper on an ender3, ender 3
 
 [ul1]: <https://www.youtube.com/watch?v=MaUU8stsZPo>
+
+## TODOs
+
+<a name="todos"></a>
+
+- [ ] reprint x-axis idler _thingy_ with updated dimensions.
+- [ ] reprint x-axis lider side mount as the spacing from smooth rod on the left and right are visibly different
+  - the gap between the two smooth rides on the x-axis left (motor side) (looking at the front of the printer) is = 35.90mm
+  - the gap on the right side (idler) is 35.01 mm
+
 
 ## klipper / troubleshooting / misc
 
