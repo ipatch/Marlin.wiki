@@ -1,6 +1,16 @@
-## a collection of notes related to 3d printing, hardware & software
+## my 3d printing hardware & software Notes
 
 <a name="beginning"></a>
+
+## contents
+
+<a name="contents"></a>
+
+- [github wikis](#github-wikis)
+- [diy closed loop belt](#build-closed-loop-gt2-belt)
+- [diy 2020 Al extrusions](#building-working-with-2020-al-extrusions)
+- [mosquito notes](#build-upgrade-extruder-asm-mosquito-hotend)
+
 
 ### notes / github wikis
 
