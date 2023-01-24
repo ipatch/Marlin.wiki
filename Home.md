@@ -108,14 +108,14 @@ the center of the probe is **24mm** to the right of the nozzle and **9.6** behin
 
 > **notes** circa jan 2023
 
-recently i experimented printing with tpu, unfortunately a clear line of sight without any "grabs" going from the bondtech gears to the top of the heatbreak is required or else the filament with bunch up and not enter the hotblock. spent the afternoon rebuilding / retooling my hotend.
+recently i experimented printing with tpu, unfortunately a clear line of sight without any "grabs" going from the bondtech gears to the top of the heatbreak is required or else the filament will bunch up and not enter the hotblock. spent the afternoon rebuilding / retooling my hotend.
 
-- bored of the little `U` (upside down part of the heatbreak asm) with a 9/64" drill. (i have spare).
+- bored out the little `U` (upside down part of the heatbreak asm) with a 9/64" drillbit. (i have spare).
 - bored out a PTFE tube that cut to 31.40mm, and sanded the outside of the PTFE tube.
 
-with my generic magnum heatbreak i had some clearance to squeeze the PTFE into `U` and fit ontop of the heatbreak, for a clear line of sight for my filament. use the the left over loctite red  🔴 from the little screws taht hold the hotblock to the `U` asm.
+with my generic magnum heatbreak i had some clearance to squeeze the PTFE tube into `U` and fit ontop of the heatbreak, for a clear line of sight for my filament. used the the left over loctite red  🔴 from the little screws that hold the hotblock to the `U` asm.
 
-**fun fact** i have best results using a long and skinny T8 screwdriver to fasten the hotblock to the heatbreak asm.
+**fun fact** i have best results using a long and skinny T8 screwdriver to fasten the hotblock to the heatbreak asm.<br />
 **fun fact** when cutting the PTFE tube stick a piece of rigid filament (had some PETG) on hand through the PTFE tube to prevent it from collapsing in on itself.
 
 ---
