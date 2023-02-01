@@ -7,9 +7,19 @@
 
 [ul1]: <https://www.youtube.com/watch?v=MaUU8stsZPo>
 
+## klipper / raspbian / editor
+
+i update various documents on this system ie. my rpi running raspbian using neovim. unfortunately with my latest `init.lua` neovim requires being build from source using `v0.8.0` tag (circa jan 2023).
+
+see the below link for compiling neovim
+
+https://github.com/neovim/neovim/wiki/Building-Neovim#debian-10-buster-example
+
+make sure to remove previous build deps before attempting to build a new version of neovim.
+
 ## TODOs
 
-<a name="todos"></a>
+<a id="todos"></a>
 
 - [ ] reprint x-axis idler _thingy_ with updated dimensions.
 - [ ] reprint x-axis lider side mount as the spacing from smooth rod on the left and right are visibly different
@@ -18,6 +28,8 @@
 
 
 ## klipper / troubleshooting / misc
+
+<a id="klipper.tshoot.misc"></a>
 
 **fun fact** when using a tmc stp drv be it a 2208 or 2209 in UART mode for my skr board, i need to add a jumper to make the UART mode, ie. the issue that arrised with the below err message
 
