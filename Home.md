@@ -115,7 +115,7 @@ recently i experimented printing with tpu, unfortunately a clear line of sight w
 
 with my generic magnum heatbreak i had some clearance to squeeze the PTFE tube into `U` and fit ontop of the heatbreak, for a clear line of sight for my filament. used the the left over loctite red  🔴 from the little screws that hold the hotblock to the `U` asm.
 
-**fun fact** i have best results using a long and skinny T8 screwdriver to fasten the hotblock to the heatbreak asm.<br />
+**fun fact** i have best results using a long and skinny **T6** screwdriver to fasten the hotblock to the heatbreak asm.<br />
 **fun fact** when cutting the PTFE tube stick a piece of rigid filament (had some PETG) on hand through the PTFE tube to prevent it from collapsing in on itself.
 
 ---
