@@ -106,6 +106,13 @@ the center of the probe is **24mm** to the right of the nozzle and **9.6** behin
 
 <a id="build-upgrade-extruder-asm-mosquito-hotend"></a>
 
+- [x] **Q** what is a good torque setting for fastening the heatbreak to the hotblock?
+  - according to the sliceengineering website the heat break should be torqued to **4 Nm**
+
+- when torquing down the generic amz biqu heat break a 7, 8mm long socket will not fit over the fins thus requring a low profile wrench.
+
+---
+
 > **notes** circa jan 2023
 
 recently i experimented printing with tpu, unfortunately a clear line of sight without any "grabs" going from the bondtech gears to the top of the heatbreak is required or else the filament will bunch up and not enter the hotblock. spent the afternoon rebuilding / retooling my hotend.
