@@ -26,10 +26,9 @@ make sure to remove previous build deps before attempting to build a new version
   - the gap between the two smooth rides on the x-axis left (motor side) (looking at the front of the printer) is = 35.90mm
   - the gap on the right side (idler) is 35.01 mm
 
-
 ## klipper / troubleshooting / misc
 
-<a id="klipper.tshoot.misc"></a>
+<a name="klipper.tshoot.misc"></a>
 
 **fun fact** when using a tmc stp drv be it a 2208 or 2209 in UART mode for my skr board, i need to add a jumper to make the UART mode, ie. the issue that arrised with the below err message
 
