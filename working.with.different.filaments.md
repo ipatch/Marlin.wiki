@@ -1,5 +1,9 @@
 ## working with different filaments
 
+### .. / TPU
+
+when attempting to print with TPU using a prusa i3 stock extruder assembly make certain that the idler cover/asm gear door is as loose as possible. if the tension spring is to tight then the filament will not come out the nozzle.
+
 ### .. / PETG
 
 see the below image for understanding PETG settings that can be misleading.
