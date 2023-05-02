@@ -109,6 +109,8 @@ the center of the probe is **24mm** to the right of the nozzle and **9.6** behin
 - [x] **Q** what is a good torque setting for fastening the heatbreak to the hotblock?
   - according to the sliceengineering website the heat break should be torqued to **4 Nm**
 
+- purchased some replacement bolts for the hotblock ie. m1.4 x 10mm alloy steel instead of the stainless/zinc vairants that slice ships.
+
 - when torquing down the generic amz biqu heat break a 7, 8mm long socket will not fit over the fins thus requring a low profile wrench.
 
 ---
@@ -119,6 +121,13 @@ recently i experimented printing with tpu, unfortunately a clear line of sight w
 
 - bored out the little `U` (upside down part of the heatbreak asm) with a 9/64" drillbit. (i have spare).
 - bored out a PTFE tube that cut to 31.40mm, and sanded the outside of the PTFE tube.
+
+
+### .. / .. / .. / .. / generic magnum heat break
+
+the length of the top bar is ~= 17mm ie. the copper fins
+
+the length of the melt zone ~= 14mm including threads
 
 with my generic magnum heatbreak i had some clearance to squeeze the PTFE tube into `U` and fit ontop of the heatbreak, for a clear line of sight for my filament. used the the left over loctite red  🔴 from the little screws that hold the hotblock to the `U` asm.
 
