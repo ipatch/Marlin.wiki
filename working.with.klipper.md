@@ -56,6 +56,15 @@ recently (circa mid october 2022) i was getting clicking noises coming from my e
 
 ## klipper / updating klipper itself
 
+**feb 13, 2024** ran into some issues updating klipper, below are some useful links and reminders
+
+1. cd in the ~/klipper dir
+2. make the klipper.bin for the skr board, and make the klipper linux process for rpi using `make menuconfig`
+  - the klipper.bin should be renamed firmware.bin on the sd card
+
+https://docs.vorondesign.com/build/software/skr13_klipper.html
+https://www.youtube.com/watch?v=cnthbR3tS9M
+
 https://www.klipper3d.org/FAQ.html#how-do-i-upgrade-to-the-latest-software
 
 ## klipper / input shaping, measuring resonances
