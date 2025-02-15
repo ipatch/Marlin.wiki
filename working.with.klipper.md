@@ -23,7 +23,7 @@ make sure to remove previous build deps before attempting to build a new version
 
 - [ ] reprint x-axis idler _thingy_ with updated dimensions.
 - [ ] reprint x-axis idler side mount as the spacing from smooth rod on the left and right are visibly different
-  - the gap between the two smooth rides on the x-axis left (motor side) (looking at the front of the printer) is = 35.90mm
+  - the gap between the two smooth rods rides on the x-axis left (motor side) (looking at the front of the printer) is = 35.90mm
   - the gap on the right side (idler) is 35.01 mm
 
 ## klipper / troubleshooting / misc
