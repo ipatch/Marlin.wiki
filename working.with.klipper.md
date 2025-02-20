@@ -67,11 +67,25 @@ updating klipper is a 2 step process,
 
 1. cd in the ~/klipper dir
 2. make the klipper.bin for the skr board, and make the klipper linux process for rpi using `make menuconfig`
-  - the klipper.bin should be renamed firmware.bin on the sd card
+
+- the klipper.bin should be renamed firmware.bin on the sd card
 
 - https://docs.vorondesign.com/build/software/skr13_klipper.html
 - https://www.youtube.com/watch?v=cnthbR3tS9M
 - https://www.klipper3d.org/FAQ.html#how-do-i-upgrade-to-the-latest-software
+
+### klipper / updating klipper / get current version
+
+i know of two different ways to get the current version of the firmware running on the mcu
+
+1. use the `dump_variables` cmd via the console in the web UI.
+2. open the `klippy.log` and look for `mcu`
+
+in the previous example one will see a line like the below when running the `dump_variables` cmd
+
+```
+// printer['mcu rpi'].mcu_version = v0.12.0-103-g6ce6fbbc
+```
 
 ## klipper / input shaping, measuring resonances
 
