@@ -23,3 +23,7 @@ when following ellis's print guide for extrusion multiplyer and using 31% infill
 
 the above notes were gathered from printing a 30mm x 30mm x 6mm tall rectangle and slicing with superslicer
 
+##### feb 25 / petg / inland / solid blue / filament drying
+
+i was able to to dry my roll of inland solid blue petg filament in my over at 145F using the _warm_ setting for 2 hours. however, when i initially weighed the filament it was ~= 34.3 oz and after drying it was 34.3 oz. however the filament did not appear brittle when bending. 👍️
+
