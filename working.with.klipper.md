@@ -150,3 +150,9 @@ the heat break can easily be bent any direction (be careful).
 the sliceengineering website recommends 4 Nm torque for the of the heatbreak into the hotblock
 
 mosquito hotblock recommends tightening e3d style nozzles to 1.5 Nm which i belive is ~= 9 lbs or torque (don't quote me)
+
+## randos / unsorted
+
+apparently there is a device that works with klipper that will measure the filament width in realtime to update the flow of the filament through the hotend based on the actual width of the filament. seems like it would be useful when printing with diy filament. 🤔
+
+https://www.youtube.com/watch?v=Cj5bzoDzowE
