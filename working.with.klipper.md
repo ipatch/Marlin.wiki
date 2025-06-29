@@ -7,6 +7,32 @@
 
 [ul1]: <https://www.youtube.com/watch?v=MaUU8stsZPo>
 
+## klipper / working with z offset
+
+<a name="klipper.zoffset"></a>
+
+recently i purchases i mic6 _mic 6_ piece of _Al_ aluminum cast plate with the dimensions of 305mm x 305mm. i got it installed on my cr10s prusa clone. however the mounting holes are severally not centered (thanks to me). i also attached a fystec spring steel bed plate on top of the mic6 _tooling plate_. my bed mesh went from ~ 2.0mm of deviation to ~ 0.4mm 🥳
+
+also with mic6 and spring steel plate installed my probe can now be offset further from the nozzle where as before the probe could only have distance of ~ a business card for it to trigger. now i have offset ~ 2x credit cards. so hopefully the probe won't interfere while printing (something that has happened to me in the past).
+
+i was able to use the `probe_calibrate` to set a z offset within the printer firmware of the `printer.cfg` using the interactive commands via the fluid web ui.
+
+after all the above i ran the `probe_accurary` command with the 4 pin pinda probe and these are the results.
+
+```
+16:41:56 
+// probe accuracy results: maximum 0.285000, minimum 0.272500, range 0.012500, average 0.278250, median 0.277500, standard deviation 0.00371
+```
+
+### new pinda probe
+
+```
+14:56:43
+// probe accuracy results: maximum 0.250000, minimum 0.220000, range 0.030000, average 0.236500, median 0.237500, standard deviation 0.009165
+```
+
+i have a new PINDA probe that i have yet install, and is newer pinda probe that has the built temp adjust feature built in to the probe itself.
+
 ## klipper / raspbian / editor
 
 i update various documents on this system ie. my rpi running raspbian using neovim. unfortunately with my latest `init.lua` neovim requires being build from source using `v0.8.0` tag (circa jan 2023).
