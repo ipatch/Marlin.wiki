@@ -185,3 +185,5 @@ mosquito hotblock recommends tightening e3d style nozzles to 1.5 Nm which i beli
 apparently there is a device that works with klipper that will measure the filament width in realtime to update the flow of the filament through the hotend based on the actual width of the filament. seems like it would be useful when printing with diy filament. 🤔
 
 https://www.youtube.com/watch?v=Cj5bzoDzowE
+
+
