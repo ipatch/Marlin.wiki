@@ -51,3 +51,11 @@ when i drilled the holes in the mic 6 plate, they were not center to underlying 
 as of right now the mic 6 plate is noticably off center (from a naked eye) when mounted in the printer.
 
 - [ ] need to design and print a jig that will allow perfect centering for using my forsner drill bit to drill the recessed holes in the mic 6 plate to allow for mounting the magnets, thus removing the need for the 4 binder clips at the corners of the build surface.
+
+the magnets i received measure at ~= 17.09mm or ~= 3/4".
+
+i use m4 screws to mount the mic 6 plate to the stock underplate from the cr10s pro. currently the hole diameter was drilled with a m4.5 drill bit on a drill press. the hole seems noticably wide. update the new holes using the m4 drill bit.
+
+note: if a m4 drill is not accessible chatgpt recommned a #17 or #19 (us standard) drill bit sizes. the #19 will have a tigther tolerance for the m4 screw whereas the #17 drill bit will have a looser tolerance.
+
+note: these also need to be counter sunk with a 90 degree counter sunk bit, whereas the us standard bits do not counter sink at 90 degrees but rather ~= 80 degress 🤨
