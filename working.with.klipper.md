@@ -1,3 +1,7 @@
+## contents
+
+<a name="contents"></a>
+
 ## useful links
 
 <a name="useful-links"></a>
@@ -32,7 +36,6 @@ after all the above i ran the `probe_accurary` command with the 4 pin pinda prob
 ```
 
 i have a new PINDA probe that i have yet install, and is newer pinda probe that has the built temp adjust feature built in to the probe itself.
-
 ## klipper / raspbian / editor
 
 i update various documents on this system ie. my rpi running raspbian using neovim. unfortunately with my latest `init.lua` neovim requires being build from source using `v0.8.0` tag (circa jan 2023).
@@ -166,7 +169,6 @@ i plan on using the z0 and e0 to control the z axis (ie the rasie lower of gantr
 i will use the e1 stepper driver port on my skr v1.3 board to drive the extruder motor
 
 my existing stepper drivers are 2208, whereas i plan on using two tmc 2209 v3.1 stepper drivers for z-axis.
-
 ## repair / hotend asm / mosquito
 
 recently when loading in a new fialment (solid blue petg) my heat break decided to clog on me. (yay me). took the whole extruder / hotend asm apart and discovered the heatbreak was decently jammed. used a 1/16th drill bit carefully to remove debris followed by a 5/64th drill bit.
@@ -176,8 +178,9 @@ the heat break can easily be bent any direction (be careful).
 the sliceengineering website recommends 4 Nm torque for the of the heatbreak into the hotblock
 
 mosquito hotblock recommends tightening e3d style nozzles to 1.5 Nm which i belive is ~= 9 lbs or torque (don't quote me)
-
 ## randos / unsorted
+
+<a name="randos"></a>
 
 apparently there is a device that works with klipper that will measure the filament width in realtime to update the flow of the filament through the hotend based on the actual width of the filament. seems like it would be useful when printing with diy filament. 🤔
 
