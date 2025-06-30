@@ -40,6 +40,10 @@ https://fermio.xyz/en/voron-design/voron2/build-plates/
 
 as of jun 29 2025, i'm still using my cr10spursa clone that i've frankenstein'd from my gen 1 crs10 pro. i have purchased a mic 6 aluminum build surface, and have attached a fysetc spring still build plate with a textured and smooth PEI surfaces.
 
+### randos / tuning / orca slicer / retraction test
+
+working my way through the retraction test on the orca slicer i noticed some faint stringing when printing the retraction tower test. (took a photo of the tower). then i read the ellis 3d printer tuning guide, and sure enough having z hop enabled can emit a fair amount of stringing even with filament such as PLA. so i disabled zhop for my printer config, and saved a new printer config in orca slicer and reprinted the new tower with no zhop and noticed no stringing.
+
 ## todos
 
 <a name="todo"></a>
