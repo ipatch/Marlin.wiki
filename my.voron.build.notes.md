@@ -42,6 +42,8 @@ as of jun 29 2025, i'm still using my cr10spursa clone that i've frankenstein'd 
 
 ### randos / tuning / orca slicer / retraction test
 
+**update** apparently orca slicer introduces 2 new types of z hop. ie. spiral and slope over the traditional z hop which was causing stringing. i just experimented with spiral and the results look as good, as if i disabled z hop previously.
+
 working my way through the retraction test on the orca slicer i noticed some faint stringing when printing the retraction tower test. (took a photo of the tower). then i read the ellis 3d printer tuning guide, and sure enough having z hop enabled can emit a fair amount of stringing even with filament such as PLA. so i disabled zhop for my printer config, and saved a new printer config in orca slicer and reprinted the new tower with no zhop and noticed no stringing.
 
 ## todos
