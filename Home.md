@@ -285,11 +285,25 @@ m92 e153
 - https://teachingtechyt.github.io/calibration.html **a great guide for setting up a new printer**
 - https://www.youtube.com/watch?v=BkqkGk_-dgo **great explanation of comparing 0.9º to 1.8º stepper motors**
 
+> thingiverse retraction test
+https://www.thingiverse.com/thing:2753088
+
+> thingiverse extrusion test
+https://www.thingiverse.com/thing:1622868
+
+- how to wire a stepper motor
+https://user-images.githubusercontent.com/3305254/89886731-6a837480-dbcd-11ea-95ac-2c248015055f.png
+
+- prusa reprap filament calculator
+https://blog.prusa3d.com/calculator_3416/
+
 ### useful links / notes
 
 <a name="useful-links-notes"></a>
 
-**feb 17, 2022**, i needed to figure out how much orange 🟠 prusament PETG i had left on my spool. after removing the remaining filament from the spool it appears an empty prusament spool weighs ~= 200 grams give or take a gram. my postal scale picked a weight of 7.0 ounces. and superslicer cormined in the slicing settings that the weight with _just_ the spool is ~ **200 grams**
+**jul 12, 2025**, https://www.prusa3d.com/page/open-source-at-prusa-research_236812/
+
+**feb 17, 2022**, i needed to figure out how much orange 🟠 prusament PETG i had left on my spool. after removing the remaining filament from the spool it appears an empty prusament spool weighs ~= 200 grams give or take a gram. my postal scale picked a weight of 7.0 ounces. and superslicer confirmed this in the slicing settings that the weight with _just_ the spool is ~ **200 grams**
 
 ## todos
 
