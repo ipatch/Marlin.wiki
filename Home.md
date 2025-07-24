@@ -297,6 +297,9 @@ https://user-images.githubusercontent.com/3305254/89886731-6a837480-dbcd-11ea-95
 - prusa reprap filament calculator
 https://blog.prusa3d.com/calculator_3416/
 
+- printables.com new bear upgrade for mk4(s)
+https://www.printables.com/model/502515-bear-upgrade-for-prusa-i3-mk4s-mk35s-mk39s/files
+
 ### useful links / notes
 
 <a name="useful-links-notes"></a>
