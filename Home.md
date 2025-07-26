@@ -279,6 +279,10 @@ m92 e153
 
 <a name="useful-links"></a>
 
+https://www.simplify3d.com/resources/print-quality-troubleshooting/
+
+https://help.prusa3d.com/article/the-benchy-hull-line_124745
+
 - https://forum.prusaprinters.org/forum/original-prusa-i3-mk3s-mk3-user-mods-octoprint-enclosures-nozzles/comparison-of-original-bearings-misumi-lmu8-and-vesconite-polymer-bushings/
   - ☝️ prusa forum thread comparing different bearings, ie. stock, misumi, and polymer (videos included) 👍
 - https://www.youtube.com/watch?v=KmacCkV7jG8 **upgrading prusa style extruder assembly with a mosquito hotend**
