@@ -318,6 +318,9 @@ https://www.printables.com/model/502515-bear-upgrade-for-prusa-i3-mk4s-mk35s-mk3
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] build little ckt to reduce PWM noise of 5015 fan
+  - https://www.instructables.com/3D-Printer-FAN-PWM-Noise-FIX/
+
 - [ ] review the below part/upgrade for the prusa mk3s, ie. r4 extruder mod filament path alignment and indirect filament sensor
   - https://www.myminifactory.com/object/3d-print-86329
   - https://www.myminifactory.com/object/3d-print-81846
