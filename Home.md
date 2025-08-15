@@ -245,7 +245,7 @@ https://teachingtechyt.github.io/calibration.html#accel
 - the part cooling fan was ruining the print. ie. when the part cooling fan turned on the layers were no longer adhering to each other.
 - also the generated gcode had some weird movements along the y axis where it was causing the print to fail.
 
-ended up importing the STL into super slicer and addding custom gcode commands at specific layer heights to adjust the acceleration settings. still not entirely satisfied with the gcode movements, as visualizing the print, i don't understand why the printer would make certain moves traveling across the print (they seem to make sense. as the print is only two walls.
+ended up importing the STL into super slicer and adding custom gcode commands at specific layer heights to adjust the acceleration settings. still not entirely satisfied with the gcode movements, as visualizing the print, i don't understand why the printer would make certain moves traveling across the print (they seem to make sense. as the print is only two walls.
 
 ### tuning / teaching tech / linear advance
 
@@ -308,6 +308,8 @@ https://www.printables.com/model/502515-bear-upgrade-for-prusa-i3-mk4s-mk35s-mk3
 
 <a name="useful-links-notes"></a>
 
+**aug 13, 2025**, https://www.gcodeanalyser.com/
+
 **jul 12, 2025**, https://www.prusa3d.com/page/open-source-at-prusa-research_236812/
 
 **feb 17, 2022**, i needed to figure out how much orange 🟠 prusament PETG i had left on my spool. after removing the remaining filament from the spool it appears an empty prusament spool weighs ~= 200 grams give or take a gram. my postal scale picked a weight of 7.0 ounces. and superslicer confirmed this in the slicing settings that the weight with _just_ the spool is ~ **200 grams**
@@ -317,6 +319,9 @@ https://www.printables.com/model/502515-bear-upgrade-for-prusa-i3-mk4s-mk35s-mk3
 <a name="todos"></a>
 
 > reverse order thingy, newer **todo** items are added to the top of this list
+
+- [ ] see if i can tune the retraction during **long/er** travel moves
+    "so after the first sparse infill layer finishes the nozzle moves diagnolly across the print thus creating ooze/blob in the back right corner of the print" -- printing with the inland solid blue PETG
 
 - [ ] build little ckt to reduce PWM noise of 5015 fan
   - https://www.instructables.com/3D-Printer-FAN-PWM-Noise-FIX/
