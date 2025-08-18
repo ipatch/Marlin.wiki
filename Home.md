@@ -320,6 +320,8 @@ https://www.printables.com/model/502515-bear-upgrade-for-prusa-i3-mk4s-mk35s-mk3
 
 > reverse order thingy, newer **todo** items are added to the top of this list
 
+- [ ] i should probably spend some time to determine the max cooling fan speed especially when printing with the inland blue PETG
+
 - [ ] see if i can tune the retraction during **long/er** travel moves
     "so after the first sparse infill layer finishes the nozzle moves diagnolly across the print thus creating ooze/blob in the back right corner of the print" -- printing with the inland solid blue PETG
 
