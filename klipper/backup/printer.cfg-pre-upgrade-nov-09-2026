@@ -1,0 +1,1070 @@
+[include fluidd.cfg] # {{{
+
+# NOTE: ipatch, this fils is primarily edited using neovim with foldmethod set to marker for quick navigation
+# This file contains common pin mappings for the BIGTREETECH SKR V1.3
+# board. To use this config, the firmware should be compiled for the
+# LPC1768.
+
+# See docs/Config_Reference.md for a description of parameters.
+
+# }}}
+
+[include TEST_SPEED.cfg] #{{{
+
+# NOTE: ipatch, gcode macro for determing machine speed limits
+
+#}}}
+
+[include tones.cfg] #{{{
+
+# NOTE: ipatch, https://github.com/majarspeed/Profiles-Gcode-Macros/blob/main/Beeper%20tunes/africa.txt
+
+#}}}
+
+[include KAMP_Settings.cfg]
+
+[stepper_x] # {{{
+
+# NOTE: ipatch, convert x-axis stepper motor to 2209 sensorless homing
+step_pin: P2.2
+dir_pin: !P2.6
+enable_pin: !P2.1
+microsteps: 16
+full_steps_per_rotation: 400 # using a 0.9º degree stepper motor on y-axis
+rotation_distance: 40
+# NOTE: ipatch, moving my extruder asm along x-axis to machine max the physical limit is 284mm, probe not over build plate
+# NOTE: ipatch, x-axis max 284mm
+position_max: 284
+
+#--- tmc 2209 sensorless homing
+# position_endstop: 0
+# endstop_pin: tmc2209_stepper_x:virtual_endstop
+# homing_speed: 20
+# homing_retract_dist: 0
+
+#--- tmc 2208
+endstop_pin: P1.29  # P1.28 for X-max
+position_endstop: 0
+homing_speed: 100  # tmc2208
+
+#}}}
+
+[stepper_y] # {{{
+
+# TODO: FIXME:
+# NOTE: ipatch, moving bed to position 0 on y-axis moves to the back of the build plate
+# NOTE: ipatch, when my endstop is triggered for my cr10sprusa the bed is at y-axis 0
+
+step_pin: P0.19
+dir_pin: P0.20
+enable_pin: !P2.8
+microsteps: 16
+full_steps_per_rotation: 400 # using a 0.9º degree stepper motor on y-axis
+rotation_distance: 40
+endstop_pin: P1.27  # P1.26 for Y-max
+position_endstop: 0
+
+#-------------------
+# NOTE: ipatch, add the below to hopefully resolve the below error,
+# err, !! Move out of range: 142.348 -0.006 119.941 [623.313]
+#-------------------
+position_min: -1
+
+position_max: 300
+homing_speed: 70 
+#}}}
+
+[stepper_z] #{{{
+# NOTE: ipatch, see the skr v1.3 pin diagram for step, dir, & enable pin ref
+step_pin: P0.22
+dir_pin: !P2.11
+enable_pin: !P0.21
+microsteps: 16
+full_steps_per_rotation: 200
+# NOTE: ipatch, increasing this value, smaller distance for travel moves
+# rotation_distance: 8
+rotation_distance: 8.34
+endstop_pin: probe:z_virtual_endstop
+homing_speed: 20
+homing_positive_dir: false 
+# NOTE: ipatch, 
+# REF: mesh bed leveling, https://www.reddit.com/r/klippers/comments/palgxd/no_trigger_on_probe_after_full_movement/
+position_min: -10
+position_max: 350
+#}}}
+
+[stepper_z1] #{{{
+# NOTE: ipatch, my tmc 2209 v3.1 stepper driver is plugged into the E0 port of my skr v1.3 brd
+step_pin: P2.13
+dir_pin: !P0.11
+enable_pin: !P2.12
+microsteps: 16
+full_steps_per_rotation: 200
+# rotation_distance: 8
+rotation_distance: 8.34
+
+# NOTE: ipatch, bind z stepper 1 to z stepper 0
+# stepper_z: stepper_z
+#}}}
+
+[z_tilt] #{{{
+
+# NOTE: ipatch, ref: https://www.youtube.com/watch?v=fE1SAACmN1Y
+# https://www.reddit.com/r/klippers/comments/oxgt3e/z_tilt_positions_vs_point/
+
+z_positions:
+#   A list of X, Y coordinates (one per line; subsequent lines
+#   indented) describing the location of each bed "pivot point". The
+#   "pivot point" is the point where the bed attaches to the given Z
+#   stepper. It is described using nozzle coordinates (the X, Y position
+#   of the nozzle if it could move directly above the point). The
+#   first entry corresponds to stepper_z, the second to stepper_z1,
+#   the third to stepper_z2, etc. This parameter must be provided.
+
+  -48,150 # left z stepper position
+  310,150 # right z stepper position # lead screw is ~= 40 mm to right of the edge of the build plate
+
+points:
+  5,150 # left z stepper probe point
+  250,150 # right z stepper probe point
+
+  # NOTE: ipatch, too far over for current mic6 build plate.
+  # 270,150 # right z stepper probe point
+
+speed: 100
+#   The speed (in mm/s) of non-probing moves during the calibration.
+#   The default is 50.
+horizontal_move_z: 5
+#   The height (in mm) that the head should be commanded to move to
+#   just prior to starting a probe operation. The default is 5.
+retries: 10
+#   Number of times to retry if the probed points aren't within
+#   tolerance.
+retry_tolerance: 0.005
+#   If retries are enabled then retry if largest and smallest probed
+#   points differ more than retry_tolerance. Note the smallest unit of
+#   change here would be a single step. However if you are probing
+#   more points than steppers then you will likely have a fixed
+#   minimum value for the range of probed points which you can learn
+#   by observing command output.
+#}}}
+
+[force_move] #{{{
+# NOTE: ipatch, can not force z-axis with two stepper drivers
+# https://klipper.discourse.group/t/moving-z-before-homing-or-other/1037/3
+#
+# NOTE: ipatch, enable for programmaticly lowering gantry to test my zprobe
+enable_force_move: True
+# NOTE: ipatch, issue gcode cmd after homing XY to allow unrestricted movement
+# SET_KINEMATIC_POSITION x=130 y=150 z=0 #}}}
+
+[probe] #{{{ 
+# pin: P1.25 # skr v1.3 zmin pin
+
+# NOTE: ipatch, new inductive probe use 5v from bltouch pin out
+# https://www.amazon.com/dp/B0B3131VMG
+pin: ^P2.0
+
+# probe distance from nozzle
+# NOTE: ipatch, probe offsets boosted from marlin configuration.h file
+x_offset: 24
+y_offset: 9.6
+
+# NOTE: ipatch, a good way to think of z_offset is the distance plus (travel) 
+# required after the probe is trigged for the nozzle to reach the build plate
+
+# NOTE: ipatch, 🚧 🚧 for reasons i don't understand klipper ignores this offset value, 🤷
+# a `z_offset` is defined at the bottom of the file
+# as a work around define each `z_offset` per filament via slicer
+
+# z_offset: 0.0
+
+#}}}
+
+[extruder] # {{{
+# NOTE: ipatch, using E1 port of skr v1.3 board
+step_pin: P0.1
+dir_pin: P0.0 # reverse direction of stepper motor
+enable_pin: !P0.10
+microsteps: 16
+full_steps_per_rotation: 200 # using a 1.8º degree stepper motor on eaxis
+
+# rotation_distance: 33.500 # NOTE: ipatch, original value
+# NOTE: ipatch, bondtech dual drive geared extruder ie. stock prusa
+# rotation_distance: 22.6789511
+# NOTE: ipatch, ✅ new_rot_dis = current_rot_dis * (actual_extruded_amount / desired_extruded_amount)
+# rotation_distance: 23.079328587
+
+# bondtech lgx
+# gear_ratio: 44:14
+# bondtech recommends 8 for the lgx
+rotation_distance: 7.775
+
+# NOTE: ipatch, pressure advance
+# set pressure advance via slicer aka orca-slicer on a per filament basis
+
+nozzle_diameter: 0.400
+filament_diameter: 1.750
+heater_pin: P2.7
+# NOTE: ipatch, https://www.klipper3d.org/Config_Reference.html#temperature-sensors
+sensor_type: SliceEngineering 450
+sensor_pin: P0.24
+# NOTE: ipatch, PID settings auto generated, see end of file
+min_temp: 0
+max_temp: 400
+
+# NOTE: ipatch, uncomment for calculating esteps, `rotation_distance`
+# min_extrude_temp: 0
+max_extrude_only_distance: 130 # NOTE: ipatch, my little test filament (green PETG) is 120mm long 
+
+# NOTE: ipatch, was getting errors without this  🤷‍♂️
+max_extrude_cross_section:5
+# max_extrude_cross_section: 4.0 * nozzle_diameter^2
+#   Maximum area (in mm^2) of an extrusion cross section (eg,
+#   extrusion width multiplied by layer height). This setting prevents
+#   excessive amounts of extrusion during relatively small XY moves.
+#   If a move requests an extrusion rate that would exceed this value
+#   it will cause an error to be returned. The default is: 4.0 *
+#   nozzle_diameter^2
+
+# }}}
+
+[heater_bed] #{{{
+
+# # NOTE: ipatch, what heatbed th does the stock cr10s come with
+# # NOTE: using the stock thermistor that came with my cr10s pro
+# # https://github.com/Klipper3d/klipper/blob/master/config/printer-creality-cr10s-2017.cfg
+# sensor_type: ATC Semitec 104GT-2
+# sensor_type: EPOCS 100K B57560G104F
+
+#pid_kp = 50.0 # placeholder value
+#pid_ki = 0.5
+#pid_kd = 150.0
+
+pwm_cycle_time: 0.0166 # set to 0.0166 if your grid runs on 60Hz to fix lights flickering
+
+sensor_type: Generic 3950
+sensor_pin: P0.23 # the pins going to the TH of the silicone heat pad
+heater_pin: P2.5 # the pins going to the +/- of the ssr
+min_temp: 0
+max_temp: 150 
+#control: pid
+# control: watermark
+# max_delta: 2.0
+#}}}
+
+[mcu] #{{{
+serial: /dev/serial/by-id/usb-Klipper_lpc1768_1B10011942941DAF1617FD59C42000F5-if00
+
+[mcu rpi]
+serial: /tmp/klipper_host_mcu
+#}}}
+
+[printer] #{{{
+kinematics: cartesian
+max_velocity: 200
+max_accel: 2000
+max_z_accel: 400
+
+# NOTE: ipatch, exp with new z axis travel speed
+max_z_velocity: 20    # This would be 1200 mm/min
+
+# NOTE: ipatch, https://github.com/Klipper3d/klipper/pull/4828
+square_corner_velocity: 1.0 # per that PR
+# square_corner_velocity: 5.0 # default
+#   The maximum velocity (in mm/s) that the toolhead may travel a 90
+#   degree corner at. A non-zero value can reduce changes in extruder
+#   flow rates by enabling instantaneous velocity changes of the
+#   toolhead during cornering. This value configures the internal
+#   centripetal velocity cornering algorithm; corners with angles
+#   larger than 90 degrees will have a higher cornering velocity while
+#   corners with angles less than 90 degrees will have a lower
+#   cornering velocity. If this is set to zero then the toolhead will
+#   decelerate to zero at each corner. The default is 5mm/s.
+
+# NOTE: ipatch, for tuning input shaper set max accel and max deccel to 10000
+# max_accel: 10000
+# max_accel_to_decel: 10000 
+# }}}
+
+#{{{ tmc steppers x,y,z
+# NOTE: ipatch, for skr v1.3 pin configuration,
+# see: https://raw.githubusercontent.com/wiki/ipatch/marlin/media/skr-v1.3-pin-diagram.png
+# For TMC2208 UART
+#   1) Remove all of the jumpers below the stepper drivers
+#   2) Place jumpers on the red pin headers labeled XUART (XUART, YUART etc.)
+
+[tmc2208 stepper_x] # {{{
+uart_pin: P1.17
+# run_current: 0.800 causes stepper drv to over heat
+# NOTE: ipatch, e3d 0.9 degree steeper motor
+run_current: 0.7
+hold_current: 0.5
+stealthchop_threshold: 0
+sense_resistor: 0.110 # default if not defined.
+
+# }}}
+
+# [tmc2209 stepper_x] # {{{
+# # diag_pin: ^PA1      # Set to MCU pin connected to TMC DIAG pin
+# diag_pin: P1.29
+# # driver_SGTHRS: 255  # 255 is most sensitive value, 0 is least sensitive
+# driver_SGTHRS: 100 # 255 is most sensitive value, 0 is least sensitive
+# uart_pin: P1.17
+# run_current: 0.700
+# hold_current: 0.500
+# sense_resistor: 0.110
+# # driver_SGTHRS:
+# stealthchop_threshold: 1 # disable stealhchop, prefer spreadcycle
+
+#}}}
+
+[tmc2208 stepper_y] # {{{
+uart_pin: P1.15
+# NOTE: ipatch, larger size e3d high torque 0.9 degree stepper motor
+run_current: 0.80
+hold_current: 0.500
+stealthchop_threshold: 0
+
+# To avoid too much smoothing with '3hump_ei', suggested max_accel <= 1500 mm/sec^2
+# Recommended shaper is 2hump_ei @ 39.0 Hz
+
+# }}}
+
+[tmc2209 stepper_z] # {{{
+# presently using stock creality 42-34 stepper motors
+uart_pin: P1.10
+run_current: 0.650
+hold_current: 0.450
+stealthchop_threshold: 30
+
+[tmc2209 stepper_z1]
+# presently using stock creality 42-34 stepper motors
+uart_pin: P1.8
+run_current: 0.650
+hold_current: 0.450
+stealthchop_threshold: 30
+
+# }}}
+
+[tmc2208 extruder] # {{{
+uart_pin: P1.1
+# run_current: 1.100 causes the stepper driver to overheat
+run_current: 0.60
+# Max recommended current: 0.63A. # bondtech lgx
+hold_current: 0.5
+stealthchop_threshold: 0
+
+#}}}
+
+# }}}
+
+#{{{ board_pins
+########################################
+# EXP1 / EXP2 (display) pins
+########################################
+[board_pins]
+aliases:
+    # EXP1 header
+    EXP1_1=P1.30, EXP1_3=P1.18, EXP1_5=P1.20, EXP1_7=P1.22, EXP1_9=<GND>,
+    EXP1_2=P0.28, EXP1_4=P1.19, EXP1_6=P1.21, EXP1_8=P1.23, EXP1_10=<5V>,
+    # EXP2 header
+    EXP2_1=P0.17, EXP2_3=P3.26, EXP2_5=P3.25, EXP2_7=P1.31, EXP2_9=<GND>,
+    EXP2_2=P0.15, EXP2_4=P0.16, EXP2_6=P0.18, EXP2_8=<RST>, EXP2_10=<NC>
+    # Pins EXP2_1, EXP2_6, EXP2_2 are also MISO, MOSI, SCK of bus "ssp0"
+#}}}
+
+[display] #{{{
+# See the sample-lcd.cfg file for definitions of common LCD displays.
+# "RepRapDiscount 128x64 Full Graphic Smart Controller" type displays
+lcd_type: st7920
+cs_pin: EXP1_4
+sclk_pin: EXP1_5
+sid_pin: EXP1_3
+encoder_pins: ^EXP2_3, ^EXP2_5
+click_pin: ^!EXP1_2
+# kill_pin: ^!EXP2_8 
+[output_pin beeper]
+pin: EXP1_1
+
+#}}}
+
+[display_status]
+
+[output_pin beeper] #{{{
+pin: EXP1_1
+value: 0
+shutdown_value: 0
+pwm: True
+cycle_time: 0.0005 ; Default beeper tone in kHz. 1 / 0.0005 = 2000Hz (2kHz)
+
+#}}}
+
+[gcode_macro BEEP] #{{{
+gcode:
+    # Parameters
+    {% set i = params.I|default(1)|int %}           ; Iterations (number of times to beep).
+    {% set dur = params.DUR|default(100)|int %}     ; Duration/wait of each beep in ms. Default 100ms.
+    {% set freq = params.FREQ|default(2000)|int %}  ; Frequency in Hz. Default 2kHz.
+
+    {% for iteration in range(i|int) %}
+        SET_PIN PIN=beeper VALUE=0.8 CYCLE_TIME={ 1.0/freq if freq > 0 else 1 }
+        G4 P{dur}
+        SET_PIN PIN=beeper VALUE=0
+        G4 P{dur}
+    {% endfor %}
+#}}}
+
+[homing_override] #{{{
+# NOTE: using the below `homing_override` makes the printer home all axises even when attempting to home a single access in fluid web ui 👎
+# NOTE: ipatch,
+# ... `homing_override and safe_z_homing cannot be used simultaneously`
+# # NOTE: ipatch, ref: https://github.com/Klipper3d/klipper/issues/996#issuecomment-447487517
+# # https://www.klipper3d.org/Config_Reference.html#homing_override
+# axes: xyz
+axes: z
+# # set_position_z: 5
+gcode:
+#   # G0 Z25
+  G28 X0
+  G28 Y0
+  G1 X142 F5000
+  G1 Y150 F5000
+  G28 Z0
+  G1 Z25 F5000
+#}}}
+
+[virtual_sdcard] #{{{
+path: ~/gcode_files
+#}}}
+
+[exclude_object] #{{{
+  # NOTE: requires klipper 0.11
+  # NOTE: ipatch, add the ability to cancel a single object from printing on the build plate.
+  # NOTE: ipatch, https://www.klipper3d.org/Exclude_Object.html?h=exclude
+  # NOTE: ipatch, frontends such as fluidd need to support this feature of klipper
+  # NOTE: https://www.klipper3d.org/Config_Reference.html#exclude_object
+  # NOTE: https://github.com/Klipper3d/klipper/blob/master/config/sample-macros.cfg 🔎 search for m486
+#}}}
+
+[gcode_arcs] #{{{
+# NOTE: ipatch, per the orcaslicer github README
+resolution: 0.1
+#resolution: 1.0
+#   An arc will be split into segments. Each segment's length will
+#   equal the resolution in mm set above. Lower values will produce a
+#   finer arc, but also more work for your machine. Arcs smaller than
+#   the configured value will become straight lines. The default is
+#   1mm.
+#}}}
+
+[gcode_macro PRINT_START] #{{{
+
+gcode:
+  M117 begin print start macro
+  M117 loading skew profile: Caliantern
+  SKEW_PROFILE LOAD=Calilantern
+  
+#}}}
+
+[gcode_macro PRINT_END] #{{{
+description: cleanup after print
+gcode:
+  BED_MESH_CLEAR
+  G91           # relative positioning
+  G1 E-20 F3000 # Retract 20mm at 50mm/s (30mm/s × 60 = 1800 mm/min)
+  G1 Z100 F600  # raise Z by 50mm at 10mm/s
+  m104 s0
+  m140 s0
+  m106 s0       # turn off part cooling fan
+  G90           # back to absolute positioning
+  m84           # turn off stepper motors
+  SET_GCODE_OFFSET Z=0.0 MOVE=0 # reset custom z offset for different filaments
+
+#}}}
+
+[gcode_macro CANCEL_PRINT] #{{{
+description: Cancel the actual running print
+rename_existing: CANCEL_PRINT_BASE
+# variable_park: True
+gcode:
+  # NOTE: ipatch, set nozzle temp, & turn off bed heater
+  G91           # relative positioning
+  G1 E-20 F3000 # Retract 20mm at 50mm/s (30mm/s × 60 = 1800 mm/min)
+  # G1 E-15 F1800 # Retract 15mm at 30mm/s (30mm/s × 60 = 1800 mm/min)
+  G1 Z100 F600  # raise Z by 50mm at 10mm/s
+  m104 s170
+  m140 s0
+  G90           # back to absolute positioning
+  m84           # turn off stepper motors
+  m106 s0       # turn off part cooling fan
+  SET_GCODE_OFFSET Z=0.0 MOVE=0 # reset custom z offset for different filaments
+
+  CANCEL_PRINT_BASE
+
+  ## Move head and retract only if not already in the pause state and park set to true
+  # {% if printer.pause_resume.is_paused|lower == 'false' and park|lower == 'true'%}
+  #   _TOOLHEAD_PARK_PAUSE_CANCEL
+  # {% endif %}
+#}}}
+
+[gcode_macro PAUSE] #{{{
+description: Pause the actual running print
+rename_existing: PAUSE_BASE
+# change this if you need more or less extrusion
+variable_extrude: 1.0
+gcode:
+  ##### read E from pause macro #####
+  {% set E = printer["gcode_macro PAUSE"].extrude|float %}
+  ##### set park positon for x and y #####
+  # default is your max posion from your printer.cfg
+  {% set x_park = printer.toolhead.axis_maximum.x|float - 5.0 %}
+  {% set y_park = printer.toolhead.axis_maximum.y|float - 5.0 %}
+  ##### calculate save lift position #####
+  {% set max_z = printer.toolhead.axis_maximum.z|float %}
+  {% set act_z = printer.toolhead.position.z|float %}
+  {% if act_z < (max_z - 2.0) %}
+      {% set z_safe = 2.0 %}
+  {% else %}
+      {% set z_safe = max_z - act_z %}
+  {% endif %}
+  ##### end of definitions #####
+  PAUSE_BASE
+  G91
+  {% if printer.extruder.can_extrude|lower == 'true' %}
+    G1 E-{E} F2100
+  {% else %}
+    {action_respond_info("Extruder not hot enough")}
+  {% endif %}
+  {% if "xyz" in printer.toolhead.homed_axes %}
+    G1 Z{z_safe} F900
+    G90
+    G1 X{x_park} Y{y_park} F6000
+  {% else %}
+    {action_respond_info("Printer not homed")}
+  {% endif %}
+#}}}
+
+[gcode_macro RESUME] #{{{
+description: Resume the actual running print
+rename_existing: RESUME_BASE
+gcode:
+  ##### read E from pause macro #####
+  {% set E = printer["gcode_macro PAUSE"].extrude|float %}
+  #### get VELOCITY parameter if specified ####
+  {% if 'VELOCITY' in params|upper %}
+    {% set get_params = ('VELOCITY=' + params.VELOCITY)  %}
+  {%else %}
+    {% set get_params = "" %}
+  {% endif %}
+  ##### end of definitions #####
+  {% if printer.extruder.can_extrude|lower == 'true' %}
+    G91
+    G1 E{E} F2100
+  {% else %}
+    {action_respond_info("Extruder not hot enough")}
+  {% endif %}  
+  RESUME_BASE {get_params}
+#}}}
+
+[gcode_macro M486] #{{{ macro for canceling individual objects
+gcode:
+  # Parameters known to M486 are as follows:
+  #   [C<flag>] Cancel the current object
+  #   [P<index>] Cancel the object with the given index
+  #   [S<index>] Set the index of the current object.
+  #       If the object with the given index has been canceled, this will cause
+  #       the firmware to skip to the next object. The value -1 is used to
+  #       indicate something that isn’t an object and shouldn’t be skipped.
+  #   [T<count>] Reset the state and set the number of objects
+  #   [U<index>] Un-cancel the object with the given index. This command will be
+  #       ignored if the object has already been skipped
+
+  {% if 'exclude_object' not in printer %}
+    {action_raise_error("[exclude_object] is not enabled")}
+  {% endif %}
+
+  {% if 'T' in params %}
+    EXCLUDE_OBJECT RESET=1
+
+    {% for i in range(params.T | int) %}
+      EXCLUDE_OBJECT_DEFINE NAME={i}
+    {% endfor %}
+  {% endif %}
+
+  {% if 'C' in params %}
+    EXCLUDE_OBJECT CURRENT=1
+  {% endif %}
+
+  {% if 'P' in params %}
+    EXCLUDE_OBJECT NAME={params.P}
+  {% endif %}
+
+  {% if 'S' in params %}
+    {% if params.S == '-1' %}
+      {% if printer.exclude_object.current_object %}
+        EXCLUDE_OBJECT_END NAME={printer.exclude_object.current_object}
+      {% endif %}
+    {% else %}
+      EXCLUDE_OBJECT_START NAME={params.S}
+    {% endif %}
+  {% endif %}
+
+  {% if 'U' in params %}
+    EXCLUDE_OBJECT RESET=1 NAME={params.U}
+  {% endif %}
+
+#}}}
+
+[pause_resume] #{{{
+#Pause/Resume functionality with support of position capture and restore.
+#recover_velocity: 50.
+#   When capture/restore is enabled, the speed at which to return to
+#   the captured position (in mm/s). Default is 50.0 mm/s.
+#}}}}}}}
+
+[screws_tilt_adjust] #{{{
+
+screw1: 10,30
+screw1_name: front left screw
+
+screw2: 15,275
+screw2_name: rear left screw
+
+screw3: 245,275
+screw3_name: rear right screw
+
+screw4: 245,30
+screw4_name: front right screw
+
+horizontal_move_z: 10.
+speed: 50.
+screw_thread: CW-M3
+#}}}
+
+[skew_correction] #{{{
+# NOTE: ipatch, added section after printing calilatern calibration mk2
+
+#}}}
+
+[bed_mesh] #{{{
+# NOTE: ipatch, ✅
+# REF: error msg, !! Must home axis first: 45.000 300.000 -0.046 [0.000]
+# REF: HACKY fix, run gcode cmd `bed_mesh_clear`
+speed: 150
+horizontal_move_z: 5
+# mesh_min: 40,40 # probe coordinates
+# mesh_max: 250,250
+mesh_min: 30,30
+mesh_max: 267,275
+probe_count: 5,3
+fade_start: 1
+#}}}
+
+[gcode_macro G29] #{{{
+gcode:
+  BED_MESH_CALIBRATE
+  G1 X151 Y115 Z5 F15000 
+#}}}
+
+# TODO: ipatch, prevents klipper from booting
+[adxl345] #{{{
+cs_pin: rpi:None
+
+[resonance_tester]
+accel_chip: adxl345
+probe_points:
+  150, 150, 20 # an example
+#}}}
+
+[input_shaper] #{{{
+
+# NOTE: ipatch, disable until new accel arrives, had accel in wrong orientation
+# shaper_freq_x: 44
+# shaper_type_x: 2hump_ei
+
+# NOTE: ipatch, input shaper results jul 11th 2025
+shaper_freq_y: 32
+shaper_type_y: mzv
+
+# }}}
+
+# [prusa_gcodes] #{{{
+
+# NOTE: ipatch, this section is not compat
+# above section is useful for the m117 gcode cmd
+
+#}}}
+
+[gcode_macro DUMP_VARIABLES] #{{{
+gcode:
+    {% set filter_name = params.NAME|default('')|string|lower %}
+    {% set filter_value = params.VALUE|default('')|string|lower %}
+    {% set show_cfg = params.SHOW_CFG|default(0)|int %}
+    
+    {% set out = [] %}
+
+    {% for key1 in printer %}
+        {% for key2 in printer[key1] %}
+            {% if (show_cfg or not (key1|lower == 'configfile' and key2|lower in ['config', 'settings'])) and (filter_name in key1|lower or filter_name in key2|lower) and filter_value in printer[key1][key2]|string|lower %}
+                {% set dummy = out.append("printer['%s'].%s = %s" % (key1, key2, printer[key1][key2])) %}
+            {% endif %}
+        {% else %}
+            {% if filter_name in key1|lower and filter_value in printer[key1]|string|lower %}
+                {% set dummy = out.append("printer['%s'] = %s" % (key1, printer[key1])) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+    
+    {action_respond_info(out|join("\n"))}
+#}}}
+
+[gcode_macro ZUP] #{{{ # gcode macros for live z adjusting
+gcode:
+    SET_GCODE_OFFSET Z_ADJUST=0.01 MOVE=1
+
+[gcode_macro ZDOWN]
+gcode:
+    SET_GCODE_OFFSET Z_ADJUST=-0.01 MOVE=1
+#}}}
+
+[delayed_gcode bedmeshclear] #{{{
+# NOTE: ipatch, clear default bed mesh on restart so i can home printer
+# and `initial_duration: 0.0` did not work ❌
+initial_duration: 1
+gcode: bed_mesh_clear
+
+#}}}
+
+[delayed_gcode clear_display] #{{{
+# NOTE: ipatch, Display Message: M117 <message>
+# https://www.klipper3d.org/G-Codes.html
+initial_duration: 0.
+gcode:
+  M117
+#}}}
+
+[fan] #{{{ part cooling fan
+# skr v1.3 board, using pin 2.3
+pin: P2.3
+# NOTE: ipach, attempt to reduce rattling noise of the part cooling fan at slower speeds.
+# cycle_time: 0.00004   # 1 / 25,000 Hz # no good fan only ran 100%
+# cycle_time: 0.0001    # ~10 kHz — usually quiet but still works at low speed
+# cycle_time: 0.0002    # 5 kHz
+# cycle_time: 0.001     # 1 kHz PWM frequency
+# cycle_time: 0.0001    # NO WORK!
+# cycle_time: 0.0009
+cycle_time: 0.1
+# kick_start_time: 0.5
+kick_start_time: 1.0
+
+#}}}
+
+[gcode_macro RETRACT] #{{{
+variable_RETRACT_LENGTH: 0.4
+variable_RETRACT_SPEED: 50.0
+gcode:
+  G1 E-{RETRACT_LENGTH} F{RETRACT_SPEED}
+#}}}
+
+[gcode_macro GET_CONFIG_Z_OFFSET] #{{{
+description: Reports the z_offset directly from the configured [probe] or [bltouch] section.
+# NOTE: ipatch, do not set a default value in the above [probe] section instead
+# read the value below from the save_config section of the file
+gcode:
+  {% set config = printer.configfile.settings %}
+  {% set probe_config = none %}
+
+  {% if config["probe"] %}
+    {% set probe_config = config["probe"] %}
+  {% elif config["bltouch"] %}
+    {% set probe_config = config["bltouch"] %}
+  {% elif config["beacon"] %}
+    {% set probe_config = config["beacon"] %}
+  {% endif %}
+
+  {% if probe_config %}
+    {% if probe_config.z_offset is defined %}
+      {% set z_offset_val = probe_config.z_offset | float %}
+      RESPOND MSG="Configured [probe/bltouch/beacon] z_offset: {z_offset_val|string}"
+    {% else %}
+      RESPOND MSG="[probe/bltouch/beacon] section found, but z_offset is not defined in config."
+    {% endif %}
+  {% else %}
+    RESPOND MSG="No [probe], [bltouch], or [beacon] section found in configfile."
+  {% endif %}
+#}}}
+
+[gcode_macro SET_FILAMENT_Z_OFFSET] #{{{
+description: Set Z offset based on filament type
+gcode:
+  {% set offset = params.OFFSET|default(None) %}
+  {% if offset is not none %}
+    RESPOND PREFIX="info" MSG="Z-Offset set to: {offset}"
+    M117 Z-Offset set
+    # SET_GCODE_OFFSET Z={offset|float} MOVE=0
+    # M117 Z-Offset set to: {offset}
+  {% else %}
+    {% set current_offset = printer.gcode_move.gcode_offset.z %}
+    RESPOND PREFIX="info" MSG="Current Z-Offset: {current_offset}"
+    M117 Z-Offset: {current_offset}
+    # M117 Current Z-Offset: {{ printer.gcode_move.gcode_offset.z|float }}
+  {% endif %}
+# gcode:
+#   {% set offset = params.OFFSET|default(0.0)|float %}
+#   SET_GCODE_OFFSET Z={offset} MOVE=0
+#   M117 Z-Offset: {offset} ; Optional: Display the offset on your printer's display
+
+#}}}
+
+[gcode_macro _PROCESS_TYPE_COMMENT] # {{{
+gcode:
+    {% if 'TYPE:' in params.MSG %}
+        {% set type_str = params.MSG.split('TYPE:')[1].strip() | upper %}
+        {action_respond_info("Now printing: " + type_str)}
+    {% endif %}
+# }}}
+
+[gcode_macro TEST_COLOR] # {{{
+gcode:
+    # Print a red "TEST COLOR MESSAGE" in Fluidd console
+    {% set red = '\033[31m' %}
+    {% set reset = '\033[0m' %}
+    {action_respond_info(red + "TEST COLOR MESSAGE" + reset)}
+
+# }}}
+
+[respond]
+default_type: echo
+default_prefix: //
+
+[idle_timeout]
+# NOTE: ipatch, after this alloted time the stepper motors should turn off
+timeout = 60000 # time in seconds
+
+#*# <---------------------- SAVE_CONFIG ---------------------->
+#*# DO NOT EDIT THIS BLOCK OR BELOW. The contents are auto-generated.
+#*#
+#*# [extruder]
+#*# pid_kp = 23.409
+#*# pid_ki = 1.357
+#*# pid_kd = 100.953
+#*# control = pid
+#*#
+#*# [probe]
+#*# z_offset = 1.986
+#*#
+#*# [bed_mesh default.mic6-build-plate-with-ztilt]
+#*# version = 1
+#*# points =
+#*# 	0.298561, 0.166061, 0.048561, -0.058939, -0.171439
+#*# 	0.023561, -0.006439, -0.016439, -0.021439, -0.041439
+#*# 	-0.018939, -0.006439, 0.046061, 0.071061, 0.103561
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.mic6-fystec-sheet-textured-binder-clips]
+#*# version = 1
+#*# points =
+#*# 	0.179463, 0.171963, 0.231963, -0.048037, -0.245537
+#*# 	-0.000537, -0.085537, 0.011963, -0.053037, 0.039463
+#*# 	-0.018037, -0.013037, 0.036963, 0.049463, 0.101963
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.mic6-new-zoffset]
+#*# version = 1
+#*# points =
+#*# 	0.221992, 0.276992, 0.239492, -0.010508, -0.183008
+#*# 	-0.000508, -0.063008, -0.030508, -0.083008, 0.039492
+#*# 	0.006992, 0.026992, 0.069492, 0.084492, 0.136992
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [heater_bed]
+#*# control = pid
+#*# pid_kp = 48.476
+#*# pid_ki = 2.276
+#*# pid_kd = 258.134
+#*#
+#*# [bed_mesh default.new.heatpad.at.70c]
+#*# version = 1
+#*# points =
+#*# 	0.158889, 0.106389, 0.043889, -0.056111, -0.158611
+#*# 	0.008889, 0.358889, 0.556389, 0.091389, 0.063889
+#*# 	-0.011111, 0.038889, 0.101389, 0.106389, 0.208889
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.before.z.tilt.adjust.cold.heat.bed]
+#*# version = 1
+#*# points =
+#*# 	-0.127500, -0.062500, -0.045000, -0.252500, -0.440000
+#*# 	-0.307500, -0.237500, -0.065000, -0.187500, -0.110000
+#*# 	-0.330000, -0.257500, -0.212500, -0.162500, -0.010000
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.after.z.tilt.adjust.cold.bed]
+#*# version = 1
+#*# points =
+#*# 	0.211696, 0.196696, 0.221696, -0.023304, -0.280804
+#*# 	0.026696, 0.049196, 0.204196, -0.010804, 0.024196
+#*# 	0.014196, 0.026696, 0.034196, 0.051696, 0.186696
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.pla.hot.bed.hot.nozzle]
+#*# version = 1
+#*# points =
+#*# 	0.165810, 0.143310, 0.145810, -0.014190, -0.169190
+#*# 	0.030810, 0.335810, 0.468310, 0.133310, 0.088310
+#*# 	0.018310, 0.070810, 0.145810, 0.163310, 0.243310
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.pla.new.inductive.probe]
+#*# version = 1
+#*# points =
+#*# 	0.286731, 0.196731, 0.134231, -0.053269, -0.260769
+#*# 	0.024231, 0.186731, 0.289231, 0.034231, 0.059231
+#*# 	0.046731, 0.079231, 0.084231, 0.106731, 0.216731
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [skew_correction Calilantern]
+#*# xy_skew = -0.000989968709988
+#*# xz_skew = -0.00289909788543
+#*# yz_skew = 0.00190918047307
+#*#
+#*# [bed_mesh default.cold.mesh.prusa.slicer]
+#*# version = 1
+#*# points =
+#*# 	0.160000, 0.007500, -0.242500, -0.482500, -0.757500
+#*# 	0.072500, 0.055000, 0.095000, -0.237500, -0.277500
+#*# 	0.235000, 0.132500, 0.037500, -0.037500, -0.012500
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default]
+#*# version = 1
+#*# points =
+#*# 	0.220311, 0.125311, 0.000311, -0.122189, -0.292189
+#*# 	0.005311, 0.025311, 0.157811, -0.047189, -0.029689
+#*# 	0.062811, 0.047811, 0.005311, 0.037811, 0.172811
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.cold.mesh.prusa.slicer.no.ztilt]
+#*# version = 1
+#*# points =
+#*# 	0.605000, 0.525000, 0.430000, 0.230000, 0.110000
+#*# 	0.470000, 0.502500, 0.622500, 0.440000, 0.535000
+#*# 	0.522500, 0.525000, 0.512500, 0.507500, 0.612500
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
+#*#
+#*# [bed_mesh default.cold.mesh.prusa.slicer.YES.ztilt]
+#*# version = 1
+#*# points =
+#*# 	0.220311, 0.125311, 0.000311, -0.122189, -0.292189
+#*# 	0.005311, 0.025311, 0.157811, -0.047189, -0.029689
+#*# 	0.062811, 0.047811, 0.005311, 0.037811, 0.172811
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# algo = lagrange
+#*# y_count = 3
+#*# mesh_y_pps = 2
+#*# min_y = 30.0
+#*# x_count = 5
+#*# max_y = 275.0
+#*# mesh_x_pps = 2
+#*# max_x = 267.0
